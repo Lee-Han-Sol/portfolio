@@ -203,7 +203,7 @@ export const projects = [
         period: "2026년 3월 9일 → 2026년 3월 23일",
         contribution: "100%",
         tags: ["Node.js", "TypeScript", "Fastify", "TypeORM", "AWS SNS", "Lambda", "Terraform"],
-        span: "md:col-span-8",
+        span: "md:col-span-4",
         architectureImages: [
             {
                 src: gasAlertArchitecture,
