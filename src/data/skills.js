@@ -3,6 +3,7 @@ import {
     SiDocker,
     SiMysql,
     SiNodedotjs,
+    SiPostgresql,
     SiReact,
 } from "react-icons/si";
 import { DiMsqlServer,DiDotnet  } from "react-icons/di";
@@ -38,6 +39,12 @@ export const skillGroups = [
                 category: "Database",
                 description: "관계형 데이터 모델링, 쿼리 작성 및 데이터 처리",
                 icon: SiMysql,
+            },
+            {
+                name: "PostgreSQL",
+                category: "Database",
+                description: "Flyway 기반 스키마 이력 관리, 서버 페이지 조회·인덱스·집계 쿼리 개선",
+                icon: SiPostgresql,
             },
             {
                 name: "SQL Server",

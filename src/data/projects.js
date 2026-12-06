@@ -6,6 +6,196 @@ import gasAlertArchitecture from "../assets/projects/gas-alert-architecture.png"
 
 export const projects = [
     {
+        id: "logistics-oms",
+        title: "물류 출고·송장 관리 시스템 (OMS)",
+        description:
+            "송장 단위로 패킹·창고 보관·출고를 추적하고 예외 처리, 업무 마감 통제, 감사 로그를 갖춘 현장 운영 시스템입니다. 평시 일 약 200건, 명절 성수기 일 2,000~4,000건을 처리합니다.",
+        period: "2026년 8월 → 현재",
+        tags: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Electron"],
+        span: "md:col-span-4",
+        architectureImages: [],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "송장번호를 중심으로 작업 배치, 프리패킹, 패킹 스캔, 창고 보관, 출고 대기까지 출고 현장의 단계별 흐름을 관리하는 운영 시스템입니다. 백엔드와 프런트엔드를 주 담당으로 구현했고, 현장 PC에서 쓰는 Electron 패킹 프로그램과 운영 배포까지 함께 다뤘습니다.",
+            designPoints: [
+                {
+                    title: "현장 예외를 시스템 안에서 추적",
+                    description:
+                        "보류·취소 요청·회수 처리와 사무실 문의 사유를 예외 센터에 모아, 현장 예외가 구두나 메신저에 흩어지지 않도록 했습니다.",
+                },
+                {
+                    title: "마감 통제와 감사 로그",
+                    description:
+                        "취소 확인 대기 건이 있으면 업무 마감을 차단하고 마감 재개 이력을 남겼습니다. 송장 재발급, 작업자 연결 변경 같은 주요 변경도 감사 로그로 조회할 수 있습니다.",
+                },
+                {
+                    title: "장애에 강한 패킹 흐름",
+                    description:
+                        "작업 시작 응답이 유실되거나 종료가 확정되지 않으면 연결 상태를 먼저 확인해 복구하고, 확정 전에는 스캔을 막아 중복·누락을 방지했습니다.",
+                },
+            ],
+            implementations: [
+                "패킹 스캔·프리패킹·작업 배치·창고 보관·출고 대기 단계별 흐름 구현",
+                "Refresh Token 회전과 재사용 탐지 기반 인증, 권한 회귀 테스트",
+                "목록·마감 조회를 서버 페이지 조회, 요약 테이블, 인덱스, DB 집계로 개선",
+                "NAS 패킹 영상 색인과 SFTP 재생 중계",
+                "Electron 패킹 스테이션(예외 송장 재스캔, 녹화 음성 안내, 자동 업데이트)",
+                "EC2 배포 스크립트, 패킹 PC 장비 등록 관리",
+                "전체 송장 기준 부하와 구간별 처리 속도 측정 테스트 작성",
+            ],
+            troubleshooting: [],
+            members: ["이한솔: 백엔드·프런트엔드 주 담당"],
+            achievements: [
+                "예외·마감·감사 이력을 하나의 흐름으로 추적 가능하게 구성",
+                "성수기 일 2,000~4,000건 규모를 가정한 부하·구간별 처리 속도 측정 체계 마련",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["Java", "Spring Boot", "JPA", "React", "TypeScript", "Electron"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["PostgreSQL", "Flyway", "Docker Compose", "AWS EC2"],
+                },
+                {
+                    title: "Quality",
+                    accent: "tertiary",
+                    items: ["Testcontainers", "Audit Log", "Load Test"],
+                },
+            ],
+        },
+    },
+    {
+        id: "ad-agency-erp",
+        title: "해외(일본) 광고 대행 업무 통합 ERP",
+        description:
+            "선불·후불 청구서, 인보이스, 정산, 영업·매체 집계를 다루는 광고 대행 업무 통합 ERP의 청구·정산 중심 풀스택 개발입니다.",
+        period: "2026년 7월 → 2026년 11월",
+        tags: ["Java", "Spring Boot", "QueryDSL", "MySQL", "React", "TypeScript"],
+        span: "md:col-span-4",
+        architectureImages: [],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "광고주·매체 집계·청구서·인보이스·입금 정산으로 이어지는 업무를 구현한 ERP입니다. 백엔드(Spring Boot, QueryDSL, Flyway)와 프런트엔드(React, TanStack, 한/일 다국어)를 함께 담당했고, 일본 법정 기준의 연차·결재 기능도 구현했습니다.",
+            designPoints: [
+                {
+                    title: "대량 목록을 서버·DB 조회로 전환",
+                    description:
+                        "클라이언트에서 처리하던 필터·페이지 조회를 서버·DB 조회로 옮겨 대량 데이터에서도 화면 응답이 유지되도록 했습니다.",
+                },
+                {
+                    title: "연차 원장과 결재 상태 전이",
+                    description:
+                        "부여·소멸·조정을 이력으로 기록하고 승인 예정·결재 대기분까지 반영해 신청 가능 일수를 계산했습니다. 완료된 휴가의 취소는 수신담당자 확인과 요청 버전 검증으로 처리했습니다.",
+                },
+                {
+                    title: "마이그레이션까지 검증하는 테스트",
+                    description:
+                        "Flyway로 스키마를 버전 관리하고 Testcontainers 기반 통합테스트로 마이그레이션과 도메인 로직을 함께 검증했습니다.",
+                },
+            ],
+            implementations: [
+                "선불·후불 청구서, 인보이스 발행·재발행, 수동 청구서 발송, 인쇄용 PDF 양식",
+                "여러 세트 통합 메일 발송과 발송 이력(첨부 청구서·파일명) 기록",
+                "영업(복수 연락처 API·검색, 계약 상태 정책), 매체 집계(원본 파일 반영 전 변경 내역 확인), 전자문서 보관",
+                "부서 단위 권한, 접근 IP 제어(전달 헤더 위조 차단)",
+                "일본 법정 연차 부여 기준, 휴가 종류별 차감 설정, 휴가 취소 요청",
+                "한/일 다국어 UI, Vitest·Playwright 테스트, 외부 연동 규격 문서화",
+            ],
+            troubleshooting: [],
+            members: ["이한솔: 풀스택(청구·정산 중심)"],
+            achievements: [
+                "프런트·백엔드 합산 PR 약 160건으로 기능 단위 병합",
+                "청구·정산·연차 도메인에 회귀 테스트 확보",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["Java", "Spring Boot", "QueryDSL", "React", "TypeScript", "TanStack"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MySQL", "Flyway", "Docker Compose", "GitHub Actions"],
+                },
+                {
+                    title: "Quality",
+                    accent: "tertiary",
+                    items: ["Testcontainers", "Vitest", "Playwright", "Zod"],
+                },
+            ],
+        },
+    },
+    {
+        id: "gpu-sharing-platform",
+        title: "GPU 연산 자원 공유 플랫폼",
+        description:
+            "유휴 GPU 노드에 승인된 컨테이너 작업을 배정·실행하고 결과와 정산을 관리하는 플랫폼의 서버, 웹, 노드 에이전트 개발입니다.",
+        period: "2026년 10월 → 진행 중",
+        tags: ["TypeScript", "Node.js", "PostgreSQL", "Python", "Docker", "React"],
+        span: "md:col-span-4",
+        architectureImages: [],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "웹 API, 에이전트 게이트웨이, 스케줄러가 DB를 통해 협업하는 백엔드와, 공급 노드에 설치되어 작업을 실행하는 Python 에이전트, 운영 웹 콘솔을 구현했습니다. 에이전트는 서버로 나가는 연결만 사용해 공급자 방화벽에 인바운드 포트를 열 필요가 없습니다.",
+            designPoints: [
+                {
+                    title: "배정 규칙과 재승인 흐름",
+                    description:
+                        "노드 제공 시간대, GPU 여유, 최소 에이전트 버전을 배정 조건에 반영하고, 장비 구성이 승인 때와 달라지면 배정을 멈추고 운영자 재승인을 받도록 했습니다.",
+                },
+                {
+                    title: "컨테이너 격리와 민감정보 보호",
+                    description:
+                        "컨테이너 시작 직후 네트워크 차단·비루트·권한 제거·메모리/프로세스 한도를 검증해 어긋나면 즉시 중단하고, 서버로 보내는 로그의 비밀값을 마스킹했습니다.",
+                },
+                {
+                    title: "결정 기록 문서",
+                    description:
+                        "스케줄러 배정 조건과 1차 범위에서 뺄 기능 등 주요 판단을 결정 기록으로 남겨 조건이 바뀔 때 근거를 다시 확인할 수 있게 했습니다.",
+                },
+            ],
+            implementations: [
+                "GPU 모델·VRAM 기준 요율과 정산 원장",
+                "세션 강화, 소속별 권한, 고정 토큰 제거, 운영자 행동 감사 기록",
+                "DB 일일 백업·복원 스크립트와 인수인계 문서",
+                "작업 신청·상세(GPU 지표 그래프), 노드·공지·정산 운영 화면",
+                "노드 에이전트: 등록, 사전 점검(doctor), deb/RPM 패키징, GPU별 동시 실행, 이미지 자동 정리",
+                "다중 GPU·네트워크 단절·재부팅 시나리오의 실물 검수 시험",
+            ],
+            troubleshooting: [],
+            members: ["이한솔: 서버·웹·노드 에이전트 개발"],
+            achievements: [
+                "서버·웹·에이전트를 아우르는 엔드투엔드 흐름을 E2E 테스트와 실물 시험으로 검증",
+                "운영 인수인계를 고려한 백업·복원 스크립트와 문서 정리",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["TypeScript", "Node.js", "Python", "React"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["PostgreSQL", "Docker", "Docker Compose", "S3 호환 스토리지"],
+                },
+                {
+                    title: "Ops & Quality",
+                    accent: "tertiary",
+                    items: ["systemd", "deb/RPM", "pytest", "E2E"],
+                },
+            ],
+        },
+    },
+    {
         id: "gas-alert-system",
         title: "가스 감지 알림 시스템 (개인)",
         description:
@@ -319,6 +509,122 @@ export const projects = [
           title: "UI & Dashboard",
           accent: "tertiary",
           items: ["Admin Page", "Attendance Dashboard", "Donut Chart", "Filtering UI"],
+        },
+      ],
+    },
+  },
+  {
+    id: "closed-network-visitor-kiosk",
+    title: "폐쇄망 방문증 자동 발급 키오스크",
+    description:
+      "외부 인터넷이 차단된 대형 제조 사업장 3개 지점에서 수기로 하던 방문증 발급을 키오스크 셀프 처리로 자동화한 폐쇄망 프로젝트입니다.",
+    period: "2023년 12월 → 2024년 4월",
+    tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "OCR", "장치 연동"],
+    span: "md:col-span-4",
+    architectureImages: [],
+    githubUrl: "#",
+    detail: {
+      summary:
+        "예약 확인, 안전교육, 신분증 확인, 방문증 지급으로 이어지던 접수처 수기 업무를 키오스크 셀프 처리로 바꾼 프로젝트입니다. 3개 지점의 지점 서버와 키오스크를 내부망으로 연결했고, 지점당 하루 평균 150~180명(전체 약 450~540명)의 방문객 접수를 처리합니다.",
+      designPoints: [
+        {
+          title: "인터넷 없이 외부 명단을 동기화",
+          description:
+            "예약자 명단은 협력사 시스템이 관리하므로 뷰 테이블을 주기적으로 폴링해 자체 구축한 지점 서버로 옮기고, 키오스크는 내부망으로 지점 서버만 바라보게 했습니다.",
+        },
+        {
+          title: "대리 신청 대응",
+          description:
+            "신청자와 실제 방문자가 다를 수 있다는 점을 고려해 첫 방문 시 얼굴 인증 정보를 등록하는 흐름을 설계했습니다.",
+        },
+        {
+          title: "장치 흐름을 하나로 연결",
+          description:
+            "신분증 스캐너 OCR 판독값을 예약 정보와 대조하고, 일치하면 신분증 보관함의 빈 슬롯에 보관한 뒤 방문증을 자동 발급하는 장치 연동을 구현했습니다.",
+        },
+      ],
+      implementations: [
+        "예약 확인 → 안전교육 → 신분증 확인 → 방문증 지급 키오스크 화면 흐름",
+        "뷰 테이블 폴링 기반 예약자 명단 동기화",
+        "신분증 스캐너(OCR)·신분증 보관함·방문증 발급 모듈 연동",
+        "3개 지점 서버 구성과 지점 서버-키오스크 내부망 통신",
+      ],
+      troubleshooting: [],
+      members: ["이한솔: 풀스택 개발 (풀스택 2명·퍼블리셔 1명으로 시작, 중도 퇴사로 남은 범위를 단독 완료)"],
+      achievements: [
+        "접수처 수기 업무를 키오스크 셀프 처리로 자동화",
+        "폐쇄망 환경에서 외부 명단 동기화와 장치 연동을 끝까지 완료",
+      ],
+      techGroups: [
+        {
+          title: "Languages & Frameworks",
+          accent: "primary",
+          items: ["C#", "ASP.NET"],
+        },
+        {
+          title: "Infrastructure & Data",
+          accent: "secondary",
+          items: ["MS SQL Server", "내부망(폐쇄망)", "지점 서버 3곳"],
+        },
+        {
+          title: "Device Integration",
+          accent: "tertiary",
+          items: ["키오스크", "신분증 스캐너 OCR", "신분증 보관함", "방문증 발급 모듈"],
+        },
+      ],
+    },
+  },
+  {
+    id: "closed-network-secure-id-card",
+    title: "폐쇄망 보안 사원증 발급 시스템 (철도 운영사)",
+    description:
+      "철도 운영사의 복제 가능한 RFID 사원증을 복제 방지 DESFire 카드로 전환하고, 고객사 내부망에서 카드 프린터를 직접 제어하는 발급 체계를 구축했습니다.",
+    period: "2023년 9월 → 2023년 11월",
+    tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "MIFARE DESFire"],
+    span: "md:col-span-4",
+    architectureImages: [],
+    githubUrl: "#",
+    detail: {
+      summary:
+        "철도 운영사에서 보안 기능이 없는 일반 RFID 사원증이 복제되어 부정 출퇴근에 쓰이는 문제를 막기 위한 프로젝트입니다. 새 장비를 들이는 대신 기존 출입 단말기의 DESFire 카드 등록 기능을 활용해 복제 방지가 가능한 카드 발급 체계로 전환했습니다.",
+      designPoints: [
+        {
+          title: "요구사항 우선순위에서 출발한 기술 선택",
+          description:
+            "최우선 목표가 복제 카드 차단이었기 때문에 단말기는 그대로 두고 사원증만 DESFire 카드로 바꾸는 방식을 택했습니다.",
+        },
+        {
+          title: "장치 기능은 데몬으로 분리",
+          description:
+            "카드 프린터의 라미네이트 코팅처럼 장치 고유 기능이 필요한 부분은 웹의 발급 요청을 받아 프린터를 직접 제어하는 백그라운드 데몬으로 분리했습니다.",
+        },
+      ],
+      implementations: [
+        "고객사 내부망에 DB 서버를 구축하고 기존 인사정보를 이관해 발급에 활용",
+        "웹 발급 요청을 받아 카드 프린터를 제어하는 백그라운드 데몬 개발",
+        "DESFire 카드 등록과 발급 흐름 구현",
+      ],
+      troubleshooting: [],
+      members: ["이한솔: 2인 개발 중 웹·데몬·DB 구성"],
+      achievements: [
+        "복제 가능한 사원증을 복제 방지 카드 체계로 전환",
+        "인터넷이 닿지 않는 고객사 내부망에 서버와 발급 장치를 직접 구성",
+      ],
+      techGroups: [
+        {
+          title: "Languages & Frameworks",
+          accent: "primary",
+          items: ["C#", "ASP.NET", "Background Daemon"],
+        },
+        {
+          title: "Infrastructure & Data",
+          accent: "secondary",
+          items: ["MS SQL Server", "고객사 내부망 DB 서버"],
+        },
+        {
+          title: "Security & Device",
+          accent: "tertiary",
+          items: ["MIFARE DESFire", "카드 프린터 연동"],
         },
       ],
     },
