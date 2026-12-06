@@ -576,9 +576,9 @@ export const projects = [
   },
   {
     id: "closed-network-secure-id-card",
-    title: "폐쇄망 보안 사원증 발급 시스템",
+    title: "폐쇄망 보안 사원증 발급 시스템 (철도 운영사)",
     description:
-      "복제 가능한 RFID 사원증을 복제 방지 DESFire 카드로 전환하고, 고객사 내부망에서 카드 프린터를 직접 제어하는 발급 체계를 구축했습니다.",
+      "철도 운영사의 복제 가능한 RFID 사원증을 복제 방지 DESFire 카드로 전환하고, 고객사 내부망에서 카드 프린터를 직접 제어하는 발급 체계를 구축했습니다.",
     period: "2023년 9월 → 2023년 11월",
     tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "MIFARE DESFire"],
     span: "md:col-span-4",
@@ -586,7 +586,7 @@ export const projects = [
     githubUrl: "#",
     detail: {
       summary:
-        "보안 기능이 없는 일반 RFID 사원증이 복제되어 부정 출퇴근에 쓰이는 문제를 막기 위한 프로젝트입니다. 새 장비를 들이는 대신 기존 출입 단말기의 DESFire 카드 등록 기능을 활용해 복제 방지가 가능한 카드 발급 체계로 전환했습니다.",
+        "철도 운영사에서 보안 기능이 없는 일반 RFID 사원증이 복제되어 부정 출퇴근에 쓰이는 문제를 막기 위한 프로젝트입니다. 새 장비를 들이는 대신 기존 출입 단말기의 DESFire 카드 등록 기능을 활용해 복제 방지가 가능한 카드 발급 체계로 전환했습니다.",
       designPoints: [
         {
           title: "요구사항 우선순위에서 출발한 기술 선택",
