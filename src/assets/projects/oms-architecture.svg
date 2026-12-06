@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5563"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="60" y="78" font-size="40" font-weight="800" fill="#111827">물류 출고·송장 관리 시스템 (OMS)</text>
+<text x="62" y="114" font-size="19" fill="#4B5563">웹·태블릿·Electron 작업대 → Caddy → Spring Boot API → PostgreSQL  |  패킹 영상은 NAS에 보관</text>
+<rect x="40" y="150" width="360" height="600" rx="18" fill="#F3F4F6" fill-opacity="0.55" stroke="#D1D5DB" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="60" y="184" font-size="20" font-weight="700" fill="#4B5563">현장 · 사무실 클라이언트</text>
+<rect x="70" y="200" width="300" height="120" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="70" y="200" width="8" height="120" rx="4" fill="#93C5FD"/>
+<text x="224.0" y="243.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">사무실 · 관리자 PC</text>
+<text x="224.0" y="275.5" font-size="16.5" fill="#4B5563" text-anchor="middle">React Web (Vite, TanStack)</text>
+<text x="224.0" y="299.5" font-size="16.5" fill="#4B5563" text-anchor="middle">예외 센터 · 업무 마감 · 감사 로그</text>
+<rect x="70" y="350" width="300" height="120" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="70" y="350" width="8" height="120" rx="4" fill="#93C5FD"/>
+<text x="224.0" y="393.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">프리패킹 · 배송 태블릿</text>
+<text x="224.0" y="425.5" font-size="16.5" fill="#4B5563" text-anchor="middle">반응형 Web</text>
+<text x="224.0" y="449.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Bluetooth 바코드 스캐너</text>
+<rect x="70" y="500" width="300" height="220" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+<rect x="70" y="500" width="8" height="220" rx="4" fill="#C4B5FD"/>
+<text x="224.0" y="557.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">패킹 작업대 PC</text>
+<text x="224.0" y="589.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Electron 앱 (Windows)</text>
+<text x="224.0" y="613.5" font-size="16.5" fill="#4B5563" text-anchor="middle">카메라 녹화(WebM)</text>
+<text x="224.0" y="637.5" font-size="16.5" fill="#4B5563" text-anchor="middle">전자저울 · 바코드 입력</text>
+<text x="224.0" y="661.5" font-size="16.5" fill="#4B5563" text-anchor="middle">예외 송장 재스캔</text>
+<text x="224.0" y="685.5" font-size="16.5" fill="#4B5563" text-anchor="middle">자동 업데이트</text>
+<rect x="470" y="150" width="690" height="600" rx="18" fill="#FFF7ED" fill-opacity="0.55" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="490" y="184" font-size="20" font-weight="700" fill="#4B5563">AWS EC2  ·  Docker Compose</text>
+<rect x="510" y="330" width="210" height="140" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="510" y="330" width="8" height="140" rx="4" fill="#6EE7B7"/>
+<text x="619.0" y="383.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Caddy</text>
+<text x="619.0" y="415.5" font-size="16.5" fill="#4B5563" text-anchor="middle">정적 파일 제공</text>
+<text x="619.0" y="439.5" font-size="16.5" fill="#4B5563" text-anchor="middle">/api → 백엔드 프록시</text>
+<rect x="800" y="230" width="320" height="230" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="800" y="230" width="8" height="230" rx="4" fill="#93C5FD"/>
+<text x="964.0" y="292.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Spring Boot API</text>
+<text x="964.0" y="324.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Java 21 · JPA · Security</text>
+<text x="964.0" y="348.5" font-size="16.5" fill="#4B5563" text-anchor="middle">JWT + Refresh Token 회전</text>
+<text x="964.0" y="372.5" font-size="16.5" fill="#4B5563" text-anchor="middle">재사용 탐지 · 세션 폐기</text>
+<text x="964.0" y="396.5" font-size="16.5" fill="#4B5563" text-anchor="middle">마감 통제 · 감사 로그</text>
+<text x="964.0" y="420.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Spring Batch</text>
+<rect x="800" y="540" width="320" height="120" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="800" y="540" width="8" height="120" rx="4" fill="#93C5FD"/>
+<text x="964.0" y="583.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL 17</text>
+<text x="964.0" y="615.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Flyway 스키마 이력</text>
+<text x="964.0" y="639.5" font-size="16.5" fill="#4B5563" text-anchor="middle">요약 테이블 · 인덱스 · 집계</text>
+<rect x="510" y="560" width="210" height="110" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="510" y="560" width="8" height="110" rx="4" fill="#D1D5DB"/>
+<text x="619.0" y="597.5" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">배송조회 트래커</text>
+<text x="619.0" y="629.5" font-size="16.5" fill="#4B5563" text-anchor="middle">내부 네트워크 전용</text>
+<text x="619.0" y="653.5" font-size="16.5" fill="#4B5563" text-anchor="middle">(GraphQL)</text>
+<rect x="1240" y="260" width="310" height="150" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+<rect x="1240" y="260" width="8" height="150" rx="4" fill="#C4B5FD"/>
+<text x="1399.0" y="318.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">NAS (패킹 영상)</text>
+<text x="1399.0" y="350.5" font-size="16.5" fill="#4B5563" text-anchor="middle">날짜별 영상 보관</text>
+<text x="1399.0" y="374.5" font-size="16.5" fill="#4B5563" text-anchor="middle">SFTP</text>
+<rect x="1240" y="560" width="310" height="130" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="1240" y="560" width="8" height="130" rx="4" fill="#D1D5DB"/>
+<text x="1399.0" y="608.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">개발 PC</text>
+<text x="1399.0" y="640.5" font-size="16.5" fill="#4B5563" text-anchor="middle">로컬 빌드 → 산출물만 전송</text>
+<text x="1399.0" y="664.5" font-size="16.5" fill="#4B5563" text-anchor="middle">deploy-ec2.sh (SSH)</text>
+<path d="M 370 260 L 440 260 L 440 380 L 510 380" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 370 410 L 510 410" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="440" y="400" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">HTTPS</text>
+<path d="M 370 610 L 440 610 L 440 440 L 510 440" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 720 400 L 800 400" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="760" y="388" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">REST</text>
+<path d="M 960 460 L 960 540" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="990" y="505" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">JPA</text>
+<path d="M 800 445 L 760 445 L 760 615 L 720 615" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="650" y="520" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">배송 상태</text>
+<text x="650" y="541" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">조회</text>
+<path d="M 1120 300 L 1240 300" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1180" y="250" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">영상 색인 ·</text>
+<text x="1180" y="271" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">재생 중계(SFTP)</text>
+<path d="M 370 700 L 420 700 L 420 790 L 1395 790 L 1395 410" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="900" y="780" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">패킹 영상 업로드 (수동 · SFTP)</text>
+<path d="M 1240 625 L 1180 625 L 1180 720 L 1160 720" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1185" y="712" font-size="16" font-weight="600" fill="#2563EB" text-anchor="start">배포</text>
+<rect x="70" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="170.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">작업 배치</text>
+<path d="M 274 851 L 298 851" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="304" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="404.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">프리패킹</text>
+<path d="M 508 851 L 532 851" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="538" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="638.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">패킹 스캔 · 녹화</text>
+<path d="M 742 851 L 766 851" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="772" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="872.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">창고 보관</text>
+<path d="M 976 851 L 1000 851" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1006" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1106.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">출고 대기</text>
+<path d="M 1210 851 L 1234 851" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1240" y="828" width="200" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1340.0" y="857" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">업무 마감</text>
+</svg>

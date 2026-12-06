@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5563"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="60" y="78" font-size="40" font-weight="800" fill="#111827">GPU 연산 자원 공유(중개) 플랫폼</text>
+<text x="62" y="114" font-size="19" fill="#4B5563">웹 API · 에이전트 게이트웨이 · 스케줄러가 DB로 협업  |  노드 에이전트는 서버로 나가는 연결만 사용</text>
+<rect x="40" y="150" width="300" height="560" rx="18" fill="#F3F4F6" fill-opacity="0.55" stroke="#D1D5DB" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="60" y="184" font-size="20" font-weight="700" fill="#4B5563">사용자</text>
+<rect x="65" y="200" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="65" y="200" width="8" height="110" rx="4" fill="#D1D5DB"/>
+<text x="194.0" y="250.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">수요자</text>
+<text x="194.0" y="282.5" font-size="16.5" fill="#4B5563" text-anchor="middle">작업 신청 · 결과 다운로드</text>
+<rect x="65" y="330" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="65" y="330" width="8" height="110" rx="4" fill="#D1D5DB"/>
+<text x="194.0" y="380.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">공급자</text>
+<text x="194.0" y="412.5" font-size="16.5" fill="#4B5563" text-anchor="middle">노드 등록 · GPU 제공 시간</text>
+<rect x="65" y="460" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="65" y="460" width="8" height="110" rx="4" fill="#D1D5DB"/>
+<text x="194.0" y="510.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">운영자</text>
+<text x="194.0" y="542.5" font-size="16.5" fill="#4B5563" text-anchor="middle">승인 · 정산 · 감사 기록</text>
+<rect x="65" y="590" width="250" height="100" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="65" y="590" width="8" height="100" rx="4" fill="#6EE7B7"/>
+<text x="194.0" y="635.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">React 웹 콘솔</text>
+<text x="194.0" y="667.5" font-size="16.5" fill="#4B5563" text-anchor="middle">GPU 지표 그래프 · 정산</text>
+<rect x="390" y="150" width="700" height="560" rx="18" fill="#FFF7ED" fill-opacity="0.55" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="410" y="184" font-size="20" font-weight="700" fill="#4B5563">중개 서버  ·  Docker Compose</text>
+<rect x="420" y="200" width="290" height="150" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="420" y="200" width="8" height="150" rx="4" fill="#93C5FD"/>
+<text x="569.0" y="246.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">웹 API  /api/v1</text>
+<text x="569.0" y="278.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Node.js · TypeScript</text>
+<text x="569.0" y="302.5" font-size="16.5" fill="#4B5563" text-anchor="middle">세션 · 소속별 권한</text>
+<text x="569.0" y="326.5" font-size="16.5" fill="#4B5563" text-anchor="middle">요율 · 정산 원장</text>
+<rect x="770" y="200" width="290" height="150" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="770" y="200" width="8" height="150" rx="4" fill="#93C5FD"/>
+<text x="919.0" y="246.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">에이전트 게이트웨이</text>
+<text x="919.0" y="278.5" font-size="16.5" fill="#4B5563" text-anchor="middle">/agent/v1</text>
+<text x="919.0" y="302.5" font-size="16.5" fill="#4B5563" text-anchor="middle">노드 토큰 인증</text>
+<text x="919.0" y="326.5" font-size="16.5" fill="#4B5563" text-anchor="middle">상태 · 지표 수신</text>
+<rect x="770" y="390" width="290" height="130" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+<rect x="770" y="390" width="8" height="130" rx="4" fill="#C4B5FD"/>
+<text x="919.0" y="438.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">스케줄러</text>
+<text x="919.0" y="470.5" font-size="16.5" fill="#4B5563" text-anchor="middle">제공 시간대 · GPU 여유</text>
+<text x="919.0" y="494.5" font-size="16.5" fill="#4B5563" text-anchor="middle">최소 에이전트 버전 → 배정</text>
+<rect x="420" y="390" width="290" height="130" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="420" y="390" width="8" height="130" rx="4" fill="#93C5FD"/>
+<text x="569.0" y="438.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">PostgreSQL</text>
+<text x="569.0" y="470.5" font-size="16.5" fill="#4B5563" text-anchor="middle">작업 · 노드 · 정산</text>
+<text x="569.0" y="494.5" font-size="16.5" fill="#4B5563" text-anchor="middle">서버 간 협업은 DB로만</text>
+<rect x="420" y="560" width="290" height="120" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="420" y="560" width="8" height="120" rx="4" fill="#6EE7B7"/>
+<text x="569.0" y="603.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">S3 호환 스토리지</text>
+<text x="569.0" y="635.5" font-size="16.5" fill="#4B5563" text-anchor="middle">입력 · 결과 파일</text>
+<text x="569.0" y="659.5" font-size="16.5" fill="#4B5563" text-anchor="middle">서명 URL로만 접근</text>
+<rect x="770" y="560" width="290" height="120" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="770" y="560" width="8" height="120" rx="4" fill="#6EE7B7"/>
+<text x="919.0" y="603.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Docker Registry</text>
+<text x="919.0" y="635.5" font-size="16.5" fill="#4B5563" text-anchor="middle">승인 패키지 이미지</text>
+<text x="919.0" y="659.5" font-size="16.5" fill="#4B5563" text-anchor="middle">(취약점 검토 후 승인)</text>
+<rect x="1150" y="150" width="410" height="560" rx="18" fill="#F5F3FF" fill-opacity="0.55" stroke="#C4B5FD" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="1170" y="184" font-size="20" font-weight="700" fill="#4B5563">공급 노드 (공급자 방화벽 내부)</text>
+<rect x="1180" y="200" width="350" height="200" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+<rect x="1180" y="200" width="8" height="200" rx="4" fill="#C4B5FD"/>
+<text x="1359.0" y="247.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">노드 에이전트 (Python)</text>
+<text x="1359.0" y="279.5" font-size="16.5" fill="#4B5563" text-anchor="middle">systemd · deb / RPM 패키지</text>
+<text x="1359.0" y="303.5" font-size="16.5" fill="#4B5563" text-anchor="middle">사전 점검(doctor)</text>
+<text x="1359.0" y="327.5" font-size="16.5" fill="#4B5563" text-anchor="middle">GPU별 동시 실행 · 단일 실행 잠금</text>
+<text x="1359.0" y="351.5" font-size="16.5" fill="#4B5563" text-anchor="middle">로그 민감정보 마스킹</text>
+<text x="1359.0" y="375.5" font-size="16.5" fill="#4B5563" text-anchor="middle">이미지 자동 정리</text>
+<rect x="1180" y="450" width="350" height="210" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2.5"/>
+<rect x="1180" y="450" width="8" height="210" rx="4" fill="#FCA5A5"/>
+<text x="1359.0" y="502.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">GPU 컨테이너</text>
+<text x="1359.0" y="534.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Docker / Podman</text>
+<text x="1359.0" y="558.5" font-size="16.5" fill="#4B5563" text-anchor="middle">네트워크 차단 · 비루트</text>
+<text x="1359.0" y="582.5" font-size="16.5" fill="#4B5563" text-anchor="middle">권한 제거 · 메모리/프로세스 한도</text>
+<text x="1359.0" y="606.5" font-size="16.5" fill="#4B5563" text-anchor="middle">시작 직후 격리 검증</text>
+<text x="1359.0" y="630.5" font-size="16.5" fill="#4B5563" text-anchor="middle">5초 주기 GPU 지표</text>
+<path d="M 315 640 L 365 640 L 365 275 L 420 275" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="365" y="625" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">HTTPS</text>
+<path d="M 565 350 L 565 390" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 770 455 L 710 455" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="740" y="443" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">배정 기록</text>
+<path d="M 915 350 L 915 390" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)" marker-start="url(#ah-s)"/>
+<path d="M 1180 260 L 1060 260" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1120" y="222" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">① 작업 수신 · 상태 보고</text>
+<text x="1120" y="243" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">(아웃바운드 HTTPS)</text>
+<path d="M 1180 600 L 1120 600 L 1120 620 L 1060 620" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1120" y="590" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">② 이미지 pull</text>
+<path d="M 1180 640 L 1140 640 L 1140 700 L 565 700 L 565 680" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="860" y="735" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">③ 입력 다운로드 · 결과 업로드 (서명 URL)</text>
+<path d="M 1355 400 L 1355 450" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1405" y="432" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">④ 실행</text>
+<rect x="60" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="167.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">작업 신청</text>
+<path d="M 279 813 L 303 813" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="309" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="416.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">스케줄러 배정</text>
+<path d="M 528 813 L 552 813" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="558" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="665.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">에이전트 수신</text>
+<path d="M 777 813 L 801 813" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="807" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="914.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">격리 컨테이너 실행</text>
+<path d="M 1026 813 L 1050 813" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1056" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1163.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">결과 업로드</text>
+<path d="M 1275 813 L 1299 813" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1305" y="790" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1412.5" y="819" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">정산</text>
+</svg>

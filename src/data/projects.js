@@ -3,6 +3,11 @@ import constructionAttendanceArchitecture from "../assets/projects/construction-
 import msaReverseProxyArchitecture from "../assets/projects/msa-reverse-proxy-architecture.png";
 import msaGrpcArchitecture from "../assets/projects/msa-grpc-architecture.png";
 import gasAlertArchitecture from "../assets/projects/gas-alert-architecture.png";
+import omsArchitecture from "../assets/projects/oms-architecture.svg";
+import erpArchitecture from "../assets/projects/erp-architecture.svg";
+import gpuPlatformArchitecture from "../assets/projects/gpu-platform-architecture.svg";
+import kioskArchitecture from "../assets/projects/kiosk-architecture.svg";
+import idCardArchitecture from "../assets/projects/id-card-architecture.svg";
 
 export const projects = [
     {
@@ -11,9 +16,14 @@ export const projects = [
         description:
             "송장 단위로 패킹·창고 보관·출고를 추적하고 예외 처리, 업무 마감 통제, 감사 로그를 갖춘 현장 운영 시스템입니다. 평시 일 약 200건, 명절 성수기 일 2,000~4,000건을 처리합니다.",
         period: "2026년 8월 → 현재",
-        tags: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Electron"],
+        tags: ["Java", "Spring Boot", "JPA", "PostgreSQL", "React", "TypeScript", "Electron"],
         span: "md:col-span-4",
-        architectureImages: [],
+        architectureImages: [
+            {
+                src: omsArchitecture,
+                alt: "물류 출고·송장 관리 시스템 아키텍처",
+            },
+        ],
         githubUrl: "#",
         detail: {
             summary:
@@ -75,9 +85,14 @@ export const projects = [
         description:
             "선불·후불 청구서, 인보이스, 정산, 영업·매체 집계를 다루는 광고 대행 업무 통합 ERP의 청구·정산 중심 풀스택 개발입니다.",
         period: "2026년 7월 → 2026년 11월",
-        tags: ["Java", "Spring Boot", "QueryDSL", "MySQL", "React", "TypeScript"],
+        tags: ["Java", "Spring Boot", "JPA", "QueryDSL", "MySQL", "React", "TypeScript"],
         span: "md:col-span-4",
-        architectureImages: [],
+        architectureImages: [
+            {
+                src: erpArchitecture,
+                alt: "광고 대행 업무 통합 ERP 아키텍처",
+            },
+        ],
         githubUrl: "#",
         detail: {
             summary:
@@ -117,7 +132,7 @@ export const projects = [
                 {
                     title: "Languages & Frameworks",
                     accent: "primary",
-                    items: ["Java", "Spring Boot", "QueryDSL", "React", "TypeScript", "TanStack"],
+                    items: ["Java", "Spring Boot", "JPA", "QueryDSL", "React", "TypeScript", "TanStack"],
                 },
                 {
                     title: "Infrastructure & Data",
@@ -140,7 +155,12 @@ export const projects = [
         period: "2026년 10월 → 진행 중",
         tags: ["TypeScript", "Node.js", "PostgreSQL", "Python", "Docker", "React"],
         span: "md:col-span-4",
-        architectureImages: [],
+        architectureImages: [
+            {
+                src: gpuPlatformArchitecture,
+                alt: "GPU 연산 자원 공유 플랫폼 아키텍처",
+            },
+        ],
         githubUrl: "#",
         detail: {
             summary:
@@ -521,7 +541,12 @@ export const projects = [
     period: "2023년 12월 → 2024년 4월",
     tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "OCR", "장치 연동"],
     span: "md:col-span-4",
-    architectureImages: [],
+    architectureImages: [
+            {
+                src: kioskArchitecture,
+                alt: "폐쇄망 방문증 자동 발급 키오스크 아키텍처",
+            },
+        ],
     githubUrl: "#",
     detail: {
       summary:
@@ -582,7 +607,12 @@ export const projects = [
     period: "2023년 9월 → 2023년 11월",
     tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "MIFARE DESFire"],
     span: "md:col-span-4",
-    architectureImages: [],
+    architectureImages: [
+            {
+                src: idCardArchitecture,
+                alt: "폐쇄망 보안 사원증 발급 시스템 아키텍처",
+            },
+        ],
     githubUrl: "#",
     detail: {
       summary:
