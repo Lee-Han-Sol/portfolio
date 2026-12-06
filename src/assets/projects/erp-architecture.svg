@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker>
+<marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5563"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="60" y="78" font-size="40" font-weight="800" fill="#111827">해외(일본) 광고 대행 업무 통합 ERP</text>
+<text x="62" y="114" font-size="19" fill="#4B5563">React SPA → Nginx → 외부 Tomcat(Spring Boot WAR) → MySQL  |  청구 → 정산 파이프라인</text>
+<rect x="40" y="150" width="330" height="470" rx="18" fill="#F3F4F6" fill-opacity="0.55" stroke="#D1D5DB" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="60" y="184" font-size="20" font-weight="700" fill="#4B5563">사용자</text>
+<rect x="70" y="200" width="270" height="140" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="70" y="200" width="8" height="140" rx="4" fill="#D1D5DB"/>
+<text x="209.0" y="253.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">사내 사용자</text>
+<text x="209.0" y="285.5" font-size="16.5" fill="#4B5563" text-anchor="middle">영업 · 청구 · 정산 · 인사</text>
+<text x="209.0" y="309.5" font-size="16.5" fill="#4B5563" text-anchor="middle">한국어 / 일본어 UI</text>
+<rect x="70" y="400" width="270" height="180" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="70" y="400" width="8" height="180" rx="4" fill="#6EE7B7"/>
+<text x="209.0" y="461.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">React SPA</text>
+<text x="209.0" y="493.5" font-size="16.5" fill="#4B5563" text-anchor="middle">TypeScript · Vite</text>
+<text x="209.0" y="517.5" font-size="16.5" fill="#4B5563" text-anchor="middle">TanStack Router·Query·Table</text>
+<text x="209.0" y="541.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Zustand · Zod</text>
+<rect x="430" y="150" width="760" height="470" rx="18" fill="#FFF7ED" fill-opacity="0.55" stroke="#FDBA74" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="450" y="184" font-size="20" font-weight="700" fill="#4B5563">Ubuntu 서버</text>
+<rect x="460" y="300" width="190" height="130" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2.5"/>
+<rect x="460" y="300" width="8" height="130" rx="4" fill="#6EE7B7"/>
+<text x="559.0" y="348.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Nginx</text>
+<text x="559.0" y="380.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Reverse Proxy</text>
+<text x="559.0" y="404.5" font-size="16.5" fill="#4B5563" text-anchor="middle">/erp → Tomcat</text>
+<rect x="720" y="200" width="430" height="300" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="720" y="200" width="8" height="300" rx="4" fill="#93C5FD"/>
+<text x="939.0" y="285.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Tomcat 10 · erp.war</text>
+<text x="939.0" y="317.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Spring Boot 3.5 · Java 21</text>
+<text x="939.0" y="341.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Spring Security + JWT (Refresh Token: MySQL)</text>
+<text x="939.0" y="365.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Spring Data JPA · QueryDSL</text>
+<text x="939.0" y="389.5" font-size="16.5" fill="#4B5563" text-anchor="middle">부서 단위 권한 · 접근 IP 제어</text>
+<text x="939.0" y="413.5" font-size="16.5" fill="#4B5563" text-anchor="middle">청구 · 정산 · 영업 · 매체 집계 · 연차/결재</text>
+<text x="939.0" y="437.5" font-size="16.5" fill="#4B5563" text-anchor="middle">Actuator · Micrometer Tracing</text>
+<rect x="720" y="520" width="430" height="80" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+<rect x="720" y="520" width="8" height="80" rx="4" fill="#93C5FD"/>
+<text x="939.0" y="567.0" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">MySQL 8  ·  Flyway 마이그레이션</text>
+<rect x="1250" y="200" width="300" height="120" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.5"/>
+<rect x="1250" y="200" width="8" height="120" rx="4" fill="#C4B5FD"/>
+<text x="1404.0" y="243.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">메일 발송 (SMTP)</text>
+<text x="1404.0" y="275.5" font-size="16.5" fill="#4B5563" text-anchor="middle">청구서 · 인보이스</text>
+<text x="1404.0" y="299.5" font-size="16.5" fill="#4B5563" text-anchor="middle">통합 발송 · 발송 이력</text>
+<rect x="1250" y="360" width="300" height="120" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="1250" y="360" width="8" height="120" rx="4" fill="#D1D5DB"/>
+<text x="1404.0" y="403.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">매체 원본 파일</text>
+<text x="1404.0" y="435.5" font-size="16.5" fill="#4B5563" text-anchor="middle">업로드 → 변경 내역 확인</text>
+<text x="1404.0" y="459.5" font-size="16.5" fill="#4B5563" text-anchor="middle">→ 매체 집계 반영</text>
+<rect x="1250" y="520" width="300" height="100" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+<rect x="1250" y="520" width="8" height="100" rx="4" fill="#D1D5DB"/>
+<text x="1404.0" y="565.5" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">GitHub Actions</text>
+<text x="1404.0" y="597.5" font-size="16.5" fill="#4B5563" text-anchor="middle">빌드 · 테스트(Testcontainers)</text>
+<path d="M 205 340 L 205 400" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 340 490 L 400 490 L 400 365 L 460 365" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="400" y="470" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">HTTPS</text>
+<path d="M 650 365 L 720 365" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<text x="685" y="352" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">proxy</text>
+<path d="M 935 500 L 935 520" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 1150 260 L 1250 260" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 1250 420 L 1150 420" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M 1400 520 L 1400 500 L 1200 500 L 1200 470 L 1150 470" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1290" y="512" font-size="16.5" font-weight="600" fill="#2563EB" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">WAR 배포</text>
+<text x="60" y="680" font-size="22" font-weight="700" fill="#111827" text-anchor="start">청구 → 정산 파이프라인</text>
+<rect x="60" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="167.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">광고주 · 계약</text>
+<path d="M 279 728 L 303 728" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="309" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="416.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">매체 집계(청구 확정)</text>
+<path d="M 528 728 L 552 728" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="558" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="665.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">청구서</text>
+<path d="M 777 728 L 801 728" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="807" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="914.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">인보이스 발행</text>
+<path d="M 1026 728 L 1050 728" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1056" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1163.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">입금 · 매칭</text>
+<path d="M 1275 728 L 1299 728" stroke="#4B5563" stroke-width="2.5" marker-end="url(#ah-g)"/>
+<rect x="1305" y="705" width="215" height="46" rx="23" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="1412.5" y="734" font-size="16.5" font-weight="600" fill="#111827" text-anchor="middle">미수 · 정산</text>
+<text x="60" y="810" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">• 대량 목록의 필터·페이지 조회를 클라이언트 처리에서 서버·DB 조회(QueryDSL)로 전환</text>
+<text x="60" y="842" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">• 연차: 부여·소멸·조정 원장 + 승인 예정·결재 대기 반영 → 초과 신청 차단,  취소 요청은 요청 버전 검증</text>
+</svg>
