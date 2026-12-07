@@ -38,7 +38,7 @@ export const educations = [
         school: "인천대학교",
         period: "2013.03 ~ 2020.02",
         major: "기계시스템공학부 | 메카트로닉스공학과",
-        description: "학점 : 3.56 / 4.6",
+        description: "학점 : 3.56 / 4.5",
     },
     {
         school: "신송고등학교(인천)",
