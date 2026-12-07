@@ -677,6 +677,28 @@ function ProjectCard({ project, onOpenModal }) {
     );
 }
 
+// 개발 경력 기간 계산 (기구설계 경력 제외, 시작·종료 월 포함, 재직 중이면 이번 달까지)
+function getDevCareerText() {
+    const now = new Date();
+    const toMonthIndex = (text) => {
+        const match = text.match(/(\d{4})\.(\d{2})/);
+        return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
+    };
+
+    const totalMonths = experiences
+        .filter((experience) => !experience.role.includes("기구설계"))
+        .reduce((sum, experience) => {
+            const [startText, endText = ""] = experience.period.split("~");
+            const start = toMonthIndex(startText);
+            const end = toMonthIndex(endText) ?? now.getFullYear() * 12 + now.getMonth();
+            return start === null ? sum : sum + (end - start + 1);
+        }, 0);
+
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    return [years && `${years}년`, months && `${months}개월`].filter(Boolean).join(" ");
+}
+
 function About() {
     const aboutKeywords = [
         "Billing & Settlement",
@@ -718,7 +740,7 @@ function About() {
                         <div className="space-y-5 max-w-[920px]">
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
                                 기구설계 엔지니어로 커리어를 시작했지만, 소프트웨어 개발에 대한 관심으로 개발자로 전향했습니다.
-                                약 2년 8개월 동안 C#·ASP.NET 기반 업무 시스템부터 NestJS, Spring Boot 기반 백엔드까지 폭넓게 다뤄 왔습니다.
+                                약 {getDevCareerText()} 동안 C#·ASP.NET 기반 업무 시스템부터 NestJS, Spring Boot 기반 백엔드까지 폭넓게 다뤄 왔습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
