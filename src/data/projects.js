@@ -16,7 +16,7 @@ export const projects = [
         description:
             "송장 단위로 패킹·창고 보관·출고를 추적하고 예외 처리, 업무 마감 통제, 감사 로그를 갖춘 현장 운영 시스템입니다. 평시 일 약 200건, 명절 성수기 일 2,000~4,000건을 처리합니다.",
         period: "2026년 8월 → 현재",
-        tags: ["Java", "Spring Boot", "JPA", "PostgreSQL", "React", "TypeScript", "Electron"],
+        tags: ["Java", "Spring Boot", "JPA", "PostgreSQL", "React", "TypeScript"],
         span: "md:col-span-4",
         architectureImages: [
             {
@@ -27,7 +27,7 @@ export const projects = [
         githubUrl: "#",
         detail: {
             summary:
-                "송장번호를 중심으로 작업 배치, 프리패킹, 패킹 스캔, 창고 보관, 출고 대기까지 출고 현장의 단계별 흐름을 관리하는 운영 시스템입니다. 백엔드와 프런트엔드를 주 담당으로 구현했고, 현장 PC에서 쓰는 Electron 패킹 프로그램과 운영 배포까지 함께 다뤘습니다.",
+                "송장번호를 중심으로 작업 배치, 프리패킹, 패킹 스캔, 창고 보관, 출고 대기까지 출고 현장의 단계별 흐름을 관리하는 운영 시스템입니다. 백엔드와 프런트엔드를 주 담당으로 구현했고, 패킹 프로그램은 초기 설계에 참여하고 후반 수정 작업을 맡았습니다.",
             designPoints: [
                 {
                     title: "현장 예외를 시스템 안에서 추적",
@@ -49,8 +49,7 @@ export const projects = [
                 "패킹 스캔·프리패킹·작업 배치·창고 보관·출고 대기 단계별 흐름 구현",
                 "Refresh Token 회전과 재사용 탐지 기반 인증, 권한 회귀 테스트",
                 "목록·마감 조회를 서버 페이지 조회, 요약 테이블, 인덱스, DB 집계로 개선",
-                "NAS 패킹 영상 색인과 SFTP 재생 중계",
-                "Electron 패킹 스테이션(예외 송장 재스캔, 녹화 음성 안내, 자동 업데이트)",
+                "패킹 프로그램 초기 설계 참여 및 후반 수정 작업",
                 "EC2 배포 스크립트, 패킹 PC 장비 등록 관리",
                 "전체 송장 기준 부하와 구간별 처리 속도 측정 테스트 작성",
             ],
@@ -64,7 +63,7 @@ export const projects = [
                 {
                     title: "Languages & Frameworks",
                     accent: "primary",
-                    items: ["Java", "Spring Boot", "JPA", "React", "TypeScript", "Electron"],
+                    items: ["Java", "Spring Boot", "JPA", "React", "TypeScript"],
                 },
                 {
                     title: "Infrastructure & Data",

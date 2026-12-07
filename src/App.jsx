@@ -679,8 +679,8 @@ function ProjectCard({ project, onOpenModal }) {
 
 function About() {
     const aboutKeywords = [
-        "Career Transition",
-        "Backend Architecture",
+        "Billing & Settlement",
+        "Auth & Audit",
         "Operation Mindset",
     ];
 
@@ -717,18 +717,18 @@ function About() {
                     <div className="bg-surface-container border border-white/10 rounded-lg p-8">
                         <div className="space-y-5 max-w-[920px]">
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
-                                기구설계 엔지니어로 커리어를 시작했지만, 소프트웨어와 웹 개발에 대한 관심으로 개발자로 전향했습니다.
-                                C# .NET 기반 업무 시스템 개발을 시작으로, 이후 NestJS와 Spring 기반 백엔드 구조를 설계하고 개선하는 경험을 쌓아왔습니다.
+                                기구설계 엔지니어로 커리어를 시작했지만, 소프트웨어 개발에 대한 관심으로 개발자로 전향했습니다.
+                                약 2년 8개월 동안 C#·ASP.NET 기반 업무 시스템부터 NestJS, Spring Boot 기반 백엔드까지 폭넓게 다뤄 왔습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
-                                실무에서는 출입통제, 인사정보 동기화, 출퇴근 자동화 등 업무 흐름을 연결하는 백엔드 로직을 구현했고,
-                                데이터 정합성, 예외 처리, 배치 자동화, 배포와 운영까지 고려하는 개발의 중요성을 배웠습니다.
+                                현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 맡고 있습니다.
+                                이력 관리, 인증, 동시 변경 방지, 감사 로그처럼 운영 단계에서 문제가 되는 부분을 기능과 함께 설계해 왔습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
-                                저는 단순히 기능을 구현하는 것보다, 협업자가 이해하고 유지보수할 수 있는 구조를 만드는 것을 중요하게 생각합니다.
-                                앞으로도 백엔드를 중심으로 서비스 전반을 이해하고 안정적으로 운영할 수 있는 개발자로 성장하고자 합니다.
+                                이전 회사에서는 인터넷이 차단된 폐쇄망 사업장에 방문증 키오스크와 보안 사원증 발급 시스템을 구축하고, 출입 장치 데이터 동기화와 재처리 흐름을 만들었습니다.
+                                협업자가 이해하고 유지보수할 수 있는 구조를 중요하게 생각하며, 직접 만든 서비스를 오픈 이후까지 책임지고 개선하는 개발자로 성장하고자 합니다.
                             </p>
                         </div>
                     </div>
