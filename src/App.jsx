@@ -722,8 +722,8 @@ function About() {
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
-                                현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 맡고 있습니다.
-                                이력 관리, 인증, 동시 변경 방지, 감사 로그처럼 운영 단계에서 문제가 되는 부분을 기능과 함께 설계해 왔습니다.
+                                현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 외주 개발로 제작해 고객사에 납품했습니다.
+                                이력 관리, 인증, 동시 변경 방지, 감사 로그처럼 실제 운영에서 문제가 될 수 있는 부분을 기능과 함께 설계했습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
