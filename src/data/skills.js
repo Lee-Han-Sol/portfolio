@@ -77,7 +77,7 @@ export const skillGroups = [
             },
             {
                 name: "동시성 · 멱등성",
-                description: "청구서 묶음 발행 잠금 순서, 배치 ID·파일 바이트 기반 멱등성, ETag·If-Match, DB 제약조건",
+                description: "청구서 묶음 발행 잠금 순서, Nonce 재전송 방지와 배치 ID·파일 바이트 기반 중복 접수 판단, DB 제약조건",
                 symbol: "lock",
             },
             {

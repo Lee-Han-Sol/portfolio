@@ -1194,9 +1194,17 @@ function DesignPointCard({ point }) {
 
     return (
         <article className="bg-surface border border-white/5 rounded-lg p-4 sm:p-5">
-            <h5 className="font-body-md text-[16px] sm:text-body-md text-primary font-semibold mb-3 break-keep">
-                {point.title}
-            </h5>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3">
+                <h5 className="font-body-md text-[16px] sm:text-body-md text-primary font-semibold break-keep">
+                    {point.title}
+                </h5>
+
+                {point.status && (
+                    <span className="rounded border border-white/10 px-2 py-0.5 font-code-sm text-[11px] leading-[16px] text-on-surface-variant">
+                        {point.status}
+                    </span>
+                )}
+            </div>
 
             {point.description && (
                 <p className="text-on-surface-variant text-[15px] leading-[24px] break-keep">
