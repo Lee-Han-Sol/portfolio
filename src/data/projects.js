@@ -9,6 +9,18 @@ import gpuPlatformArchitecture from "../assets/projects/gpu-platform-architectur
 import kioskArchitecture from "../assets/projects/kiosk-architecture.svg";
 import idCardArchitecture from "../assets/projects/id-card-architecture.svg";
 
+/*
+ * detail 필드
+ * - summary: 서비스 목적 한두 문장
+ * - overview: [{ label, value }] 요구사항·진행 상태 등 개요 항목
+ * - members: 팀 구성과 본인 담당 (개요에 함께 표시)
+ * - designPoints: [{ title, description? , context?, alternatives?, decision?, tradeoff? }]
+ * - implementations: 실제 구현한 기능과 담당 범위
+ * - troubleshooting: 문자열 또는
+ *   { title, badge, problem, cause, steps[], solution, diagram, results[{ label, value, env }], table, limits[] }
+ * - achievements: 문자열 또는 { text, env }
+ * 문자열 안의 **강조**는 굵게 표시됩니다.
+ */
 export const projects = [
     {
         id: "logistics-oms",
@@ -27,54 +39,156 @@ export const projects = [
         githubUrl: "#",
         detail: {
             summary:
-                "주문·송장을 기준으로 작업 배치, 프리패킹, 패킹, 창고 이관, 출고, 배송 상태까지 출고 현장의 단계별 흐름을 추적하는 운영 시스템입니다. 백엔드와 프런트엔드(웹)를 주 담당으로 구현했고, 운영 배포까지 함께 다뤘습니다. 현장 PC에서 쓰는 Electron 작업대 프로그램은 설계 기준 수립에 참여했고, 후반에는 응답 유실 복구와 녹화 영상 경로 보고 등 수정 작업을 맡았습니다.",
+                "주문·송장을 기준으로 작업 배치, 프리패킹, 패킹, 창고 이관, 출고, 배송 상태까지 출고 현장의 단계별 흐름을 추적하는 운영 시스템입니다.",
+            overview: [
+                {
+                    label: "업무 요구사항",
+                    value: "현장·사무실·예외센터가 같은 송장을 다루므로 단계별 상태와 예외·마감·변경 이력을 송장 단위로 추적해야 했습니다.",
+                },
+                {
+                    label: "운영 규모",
+                    value: "평시 일 약 200건, 명절 성수기 일 2,000~4,000건 송장 처리",
+                },
+                { label: "진행 상태", value: "납품 완료, 유지보수 중" },
+            ],
+            members: [
+                "이한솔: 백엔드·프런트엔드(웹) 주 담당, 운영 배포",
+                "현장 PC용 Electron 작업대 프로그램: 설계 기준 수립에 참여, 후반 수정 작업(응답 유실 복구, 녹화 영상 경로 보고, NAS 패킹 영상 색인, SFTP 재생 중계) 담당",
+            ],
             designPoints: [
                 {
-                    title: "대량 목록 조회를 DB 집계·페이지 조회로",
-                    description:
-                        "전체 엔티티를 불러와 애플리케이션에서 집계하던 감사로그·업무마감·통계·창고·회수·배송조회를 DB 그룹 집계와 서버 페이지 조회, 운영 조회용 복합 인덱스, 요약 테이블로 바꿨습니다. 송장이 늘어난 성수기 규모에서도 목록이 한 번에 읽는 데이터 양이 페이지 단위로 제한됩니다.",
+                    title: "목록 조회를 DB 집계·서버 페이지 조회로",
+                    context:
+                        "업무마감·통계·창고·회수·배송조회 목록이 전체 엔티티를 불러와 애플리케이션에서 집계·필터링하는 구조여서, 송장이 쌓일수록 한 번의 조회가 읽는 데이터가 함께 늘었습니다.",
+                    decision:
+                        "DB 그룹 집계와 서버 페이지 조회로 바꾸고 운영 조회 조건에 맞춘 복합 인덱스를 보완했습니다. 업무마감은 단계별 DB 집계로 나눴습니다.",
+                    tradeoff:
+                        "집계 규칙이 SQL로 옮겨 가 쿼리 관리 부담이 생기는 대신, 목록이 한 번에 읽는 양이 페이지 단위로 제한됩니다.",
                 },
                 {
                     title: "예외·마감·감사 이력을 한 흐름으로",
-                    description:
-                        "보류·취소 요청·회수와 사무실 문의 사유를 예외센터에 모으고, 취소 확인 대기 건이 있으면 업무 마감을 차단하며 마감 재개 이력을 남겼습니다. 송장 재발급·작업자 연결 변경 같은 주요 변경은 감사 로그로 기록해 검색과 변경 전후 비교로 추적할 수 있게 했습니다.",
-                },
-                {
-                    title: "세션 경합과 응답 유실 복구",
-                    description:
-                        "동시 토큰 교체로 세션이 끊기거나 작업 시작·종료 응답이 유실되면 작업대 연결이 서버에 남는 문제를, 토큰 교체 경합 세션 보호와 실행별 연결 상태 조회 API, 만료 세션 자동 오프라인 처리로 해결했습니다. 응답이 유실되거나 배포 중이어도 복구 경로가 있습니다.",
+                    context:
+                        "현장 예외가 구두나 메신저에 흩어지고, 취소 확인이 남은 채로 업무가 마감될 수 있었습니다.",
+                    decision:
+                        "보류·취소 요청·회수와 사무실 문의 사유를 예외센터에 모으고, 취소 확인 대기 건이 있으면 마감을 차단하며 마감 재개 이력을 남겼습니다. 송장 재발급·작업자 연결 변경 같은 주요 변경은 감사 로그로 기록했습니다.",
                 },
                 {
                     title: "배송조회 워커 부하 제어",
-                    description:
-                        "외부 택배사 대량 조회를 영속 갱신 작업 큐로 처리하고 워커를 전역 동시 2건, 선택 송장 수동 갱신을 100건 단위로 제한했습니다. 오류 유형을 구분해 불필요한 재시도를 줄였고, 전체 송장 부하와 구간별 처리 속도를 측정하는 진단 테스트를 작성했습니다.",
+                    context:
+                        "대량 송장을 외부 택배사에 조회할 때 외부 조회 오류와 서버 자원 부담을 통제해야 했습니다.",
+                    decision:
+                        "영속 갱신 작업 큐를 두고 워커를 **전역 동시 2건**으로 제한했습니다. 선택 송장 수동 갱신은 100건 단위로 묶어 중복 접수를 막고, 오류 유형을 구분해 불필요한 재시도를 줄였습니다.",
+                    tradeoff:
+                        "대량 갱신이 끝나기까지 시간이 더 걸리는 대신 외부 조회량과 서버 부하가 일정 범위 안에 머뭅니다. 전체 송장 부하와 구간별 처리 속도는 진단 테스트로 측정할 수 있게 했습니다.",
                 },
             ],
             implementations: [
-                "패킹 스캔·프리패킹·작업 배치·창고 보관·출고 대기 등 출고 현장 단계별 흐름 구현",
+                "패킹 스캔·프리패킹·작업 배치·창고 보관·출고 대기 등 출고 현장 단계별 흐름",
                 "Access Token 발급과 Refresh Token 회전, 재사용 탐지 시 세션 폐기, 사용자 상태·자격 증명 버전 검증",
-                "서버 페이지 조회, 목록 요약 테이블, 인덱스 추가, 단계별 DB 집계로 배송조회·창고·업무마감 조회 개선",
-                "감사 로그 기록·조회, 스캔 단위 묶음 보기, 변경 전후 비교와 변경 요약 타임라인",
+                "감사 로그 기록·조회: 업무 행위 단위 그룹(대표행·상세), 변경 전후 비교, 변경 요약 타임라인",
+                "작업대 작업 시작 요청에 공통 액션 식별자를 담아 요청과 감사 기록을 연결",
                 "삭제된 배송 데이터 7일 복구, 녹화 영상 누락 시 재생 요청에서 NAS를 다시 확인해 복구",
-                "Electron 작업대 프로그램 설계 기준 수립 참여 및 후반 수정 작업(응답 유실 복구, 녹화 영상 경로 보고, NAS 패킹 영상 색인, SFTP 재생 중계)",
                 "EC2 원클릭 배포 스크립트, 헬스체크 실패 시 백엔드 복구, 배포 버전에서 최신 스키마까지 순차 적용 검증",
-                "패킹 PC 장비 등록 관리, 전체 송장 부하 및 구간별 처리 속도 측정 테스트",
             ],
-            troubleshooting: [],
-            members: [
-                "이한솔: 백엔드·프런트엔드(웹) 주 담당",
+            troubleshooting: [
+                {
+                    title: "감사 로그 그룹 조회 성능 최적화",
+                    badge: "운영 중 발생 · 조회 성능",
+                    problem:
+                        "하나의 업무 행위에서 여러 테이블이 바뀌고, DB 트리거가 행 단위로 감사 로그를 남깁니다. 개별 로그만으로는 행위를 파악하기 어려워 원본은 보존한 채 업무 행위 단위로 묶어 대표행과 상세 내역을 보여 주도록 바꿨는데, 로그가 누적되면서 대표행 계산과 집계 비용이 커져 조회가 느려졌습니다.",
+                    cause:
+                        "20건짜리 페이지를 보여 주기 위해 **조회할 때마다 전체 그룹의 대표행을 다시 계산**하는 구조(조회 시 집계)였습니다.",
+                    steps: [
+                        "페이지에 들어갈 대표행을 먼저 고른 뒤 해당 그룹만 상세 집계",
+                        "전체 건수 조회에서 대표행을 중복 계산하던 부분 제거",
+                        "EXPLAIN ANALYZE로 PostgreSQL **JIT 컴파일** 병목 확인 → 전역 설정이 아닌 해당 조회 트랜잭션에서만 JIT 비활성화",
+                        "날짜 조건 없는 전체 기간 조회에는 병목이 남아 있음을 확인",
+                        "쓰기 시 요약 테이블을 갱신하는 방식으로 전환: 원본이 바뀌면 영향받은 그룹만 DB 트리거로 재계산하고, 원본과 요약을 같은 트랜잭션에서 갱신",
+                        "그룹별 Advisory Lock은 공유 메모리 부담이 있어, 별도 그룹 키 테이블의 행 잠금으로 같은 그룹의 갱신 순서를 제어",
+                        "대량 변경 시 그룹별 갱신 대신 SQL 일괄 갱신 적용",
+                    ],
+                    diagram: {
+                        before: {
+                            label: "조회 시 집계",
+                            steps: [
+                                "목록 조회 요청",
+                                "원본 전체에서 그룹 계산",
+                                "그룹별 대표행 선택",
+                                "검색·건수 계산 후 20건 선택",
+                            ],
+                        },
+                        after: {
+                            label: "쓰기 시 요약 갱신",
+                            steps: [
+                                "원본 변경 → 영향받은 그룹만 요약 갱신 (같은 트랜잭션)",
+                                "목록 조회 요청",
+                                "요약 테이블에서 검색·건수 계산",
+                                "현재 페이지 20건만 원본 상세 조회",
+                            ],
+                        },
+                    },
+                    results: [
+                        {
+                            label: "조회 트랜잭션 JIT 비활성화",
+                            value: "평균 4,220ms → 1,214ms (약 71.2% 감소)",
+                            env: "운영 DB · 한 달 범위 첫 페이지 20건 · SQL 실행 시간",
+                        },
+                        {
+                            label: "요약 테이블 전환",
+                            value: "기존 SQL 4,793ms → 약 39~40ms",
+                            env: "합성 데이터(원본 352,500건, 그룹 42,163개) · 전체 기간 첫 페이지 · SQL 실행 시간",
+                        },
+                        {
+                            label: "대량 삭제 시 요약 갱신",
+                            value: "그룹별 갱신 54.21초 → SQL 일괄 갱신 8.94초 (약 83.5% 감소)",
+                            env: "대량 삭제 테스트",
+                        },
+                    ],
+                    limits: [
+                        "위 수치는 SQL 실행 시간이며 전체 API 응답 시간이 아닙니다.",
+                        "조회 비용을 줄인 대신 쓰기마다 요약 갱신 비용이 생기고, 원본과 요약의 정합성을 계속 유지해야 합니다.",
+                        "대량 쓰기에서는 잠금·갱신 비용을 관리해야 하므로 일괄 갱신 경로를 따로 두었습니다.",
+                        "최초 이관 중에는 쓰기 누락을 막기 위해 감사 로그 쓰기가 잠시 대기할 수 있어 업무가 적은 시간에 배포하고, 원본과 기존 상세 조회는 보존해 이전 조회 방식으로 되돌릴 수 있게 했습니다.",
+                    ],
+                },
+                {
+                    title: "Refresh Token 동시 갱신 경합",
+                    badge: "인증",
+                    problem:
+                        "여러 요청이 동시에 토큰을 교체하면 정상 사용자의 세션이 끊겼습니다.",
+                    solution:
+                        "토큰 교체 경합 세션을 보호하고 유예 시간을 늘렸습니다. 웹에서는 일시적 갱신 실패 시 로그인을 유지하고 배포 중 세션 복원을 안정화했습니다.",
+                },
+                {
+                    title: "작업대 시작·종료 응답 유실과 서버 상태 복구",
+                    badge: "현장 연동",
+                    problem:
+                        "작업 시작·종료 응답이 유실되면 작업대 연결이 서버에 남아, 현장 PC와 서버의 상태가 어긋났습니다.",
+                    solution:
+                        "서버에 실행별 연결 상태 조회 API와 만료 세션 자동 오프라인 처리를 추가했습니다. 작업대 프로그램은 문제 상황을 테스트로 먼저 재현한 뒤, 연결 상태 확인으로 복구하고 작업 종료가 확정되지 않으면 스캔을 막고 안전하게 재시도하도록 수정했습니다. 성공 후 1분 이내 같은 송장의 재스캔은 무시합니다.",
+                },
+                {
+                    title: "감사 로그 노이즈 증가",
+                    badge: "감사 로그",
+                    problem:
+                        "정상 토큰 갱신과 하트비트성 기록까지 감사 로그에 쌓이면서, 실제 업무 변경을 찾기 어려워졌습니다.",
+                    solution:
+                        "내부 처리 기록을 감사 대상에서 제외하고, 감사 스냅샷에서 내부 식별자와 내부 필드를 뺐습니다.",
+                },
             ],
             achievements: [
+                {
+                    text: "감사 로그 목록 조회 SQL을 JIT 조정으로 평균 4,220ms에서 1,214ms로 줄이고, 요약 테이블 전환 후 전체 기간 첫 페이지 SQL을 약 39~40ms로 단축",
+                    env: "운영 DB / 합성 데이터 측정 구분",
+                },
                 "평시 일 약 200건, 명절 성수기 일 2,000~4,000건의 송장을 처리하는 현장 운영 시스템 납품, 유지보수 중",
-                "예외·마감·감사 이력을 하나의 흐름으로 추적할 수 있게 구성",
                 "응답 유실이나 배포 중에도 세션과 작업대 연결이 서버에 남지 않도록 복구 경로 확보",
-                "동시 요청 수와 재시도를 코드로 제한하고, 부하와 구간별 처리 속도를 직접 측정할 수 있는 진단 테스트 마련",
             ],
             techGroups: [
                 {
                     title: "Languages & Frameworks",
                     accent: "primary",
-                    items: ["Java", "Spring Boot", "JPA", "Spring Security", "Spring Batch", "React", "TypeScript", "TanStack Query"],
+                    items: ["Java 21", "Spring Boot", "JPA", "Spring Security", "Spring Batch", "React", "TypeScript", "TanStack Query"],
                 },
                 {
                     title: "Infrastructure & Data",
@@ -84,7 +198,7 @@ export const projects = [
                 {
                     title: "Quality",
                     accent: "tertiary",
-                    items: ["Testcontainers", "Audit Log", "Load Test"],
+                    items: ["Testcontainers", "EXPLAIN ANALYZE", "Load Test"],
                 },
             ],
         },
@@ -106,61 +220,137 @@ export const projects = [
         githubUrl: "#",
         detail: {
             summary:
-                "광고주·매체 집계·청구서·인보이스·입금 정산으로 이어지는 업무를 구현한 ERP입니다. 청구·정산 모듈을 중심으로 백엔드(Spring Boot, QueryDSL, Flyway)와 프런트엔드(React, TanStack)를 함께 담당했고, 연차·결재 기능도 구현했습니다.",
+                "광고주·매체 집계·청구서·인보이스·입금 정산으로 이어지는 업무를 구현한 ERP입니다. 청구·정산 모듈과 고객사 본사 배치 시스템의 광고비 연동을 중심으로 백엔드와 웹 화면을 함께 담당했습니다.",
+            overview: [
+                {
+                    label: "업무 요구사항",
+                    value: "고객사 본사 배치 시스템이 보내는 광고비·실적 데이터를 받아 청구·정산에 반영하고, 확정·마감된 금액은 보호해야 했습니다.",
+                },
+                {
+                    label: "연동 규모",
+                    value: "일별 약 14,000~21,000캠페인, 월초 전월 보정 시 약 60,000~90,000캠페인",
+                },
+                { label: "진행 상태", value: "납품 완료, 유지보수 중" },
+            ],
+            members: ["이한솔: 풀스택 (청구·정산 중심, 외부 연동 API)"],
             designPoints: [
                 {
-                    title: "청구서 발행·재발행의 동시·중복 처리 방지",
-                    description:
-                        "묶음 발행·재발행·이전달 복사에 동시·중복 요청이 겹치면 금액이 원본을 넘거나 같은 청구서가 중복 발송될 수 있었습니다. 묶음 발행의 잠금 순서를 통일하고, 재발행 중복 등록과 확정 청구서 중복 발송, 월별 매출 원천의 중복 합산을 서버 규칙으로 차단했습니다.",
+                    title: "데이터 전송 형식: JSONL.gz",
+                    context:
+                        "계정·일자 단위로 부분 실패와 재처리가 가능해야 했고, 월초 보정 시 수만 캠페인을 한 번에 받아야 했습니다.",
+                    alternatives:
+                        "CSV, XLSX, JSON, JSONL.gz를 용량과 파싱 성능 기준으로 비교했습니다.",
+                    decision:
+                        "JSONL 한 줄을 **계정·일자 단위**로 구성해, 전송 단위와 업무 처리·실패·재처리 단위를 일치시켰습니다. gzip으로 압축하고 파일 무결성을 검증하며, 배치 ID와 파일 바이트 기준으로 멱등성을 판단합니다. 같은 JSONL도 다시 압축하면 바이트가 달라질 수 있어 재전송 규칙을 연동 규격에 정했습니다.",
+                    tradeoff:
+                        "줄 단위 처리와 부분 재처리가 중요한 이 연동에 맞춘 선택입니다. 사람이 직접 열어 확인하는 데이터라면 CSV·XLSX가 더 적합할 수 있습니다.",
                 },
                 {
-                    title: "연차 이력과 동시 변경 방지",
-                    description:
-                        "수기로 관리하던 연차를 시스템으로 옮기며 부여·소멸·조정을 모두 이력으로 남기고, 결재 대기분까지 합산해 초과 신청을 막았습니다. 완료 건의 취소는 확인 시점의 요청 버전을 검증해 동시에 상태가 바뀌어도 잘못 처리되지 않게 했습니다.",
+                    title: "서버 간 인증: 요청별 전자서명",
+                    context:
+                        "본사 배치 시스템과 ERP 사이의 서버 간 호출로, 요청 위조·변조와 재전송을 막아야 했습니다.",
+                    alternatives: "고정 토큰, JWT 기반 토큰 발급 방식을 검토했습니다.",
+                    decision:
+                        "HTTP 요청마다 개인키로 서명하고 공개키로 검증하는 방식을 택했습니다. 본문 해시로 무결성을 확인하고 Timestamp·Nonce로 재전송을 막으며, 별도 토큰 발급·저장 과정을 없앴습니다. 인프라 제약에 맞춰 Nonce 저장소는 MySQL 기반으로 바꿨습니다.",
+                    tradeoff:
+                        "요청마다 서명·검증 비용이 들고 시각 동기화와 키 교체 절차를 관리해야 합니다.",
                 },
                 {
-                    title: "대량 조회를 DB 페이지 조회로",
-                    description:
-                        "애플리케이션 메모리에서 처리하던 매체집계의 필터·페이지 분할과 반복 계산을 DB 조회로 옮기고, 미수 계산 결과를 저장해 DB 페이지 조회로 바꿨습니다. 원본 SQL과 결과가 같은지와 실행계획을 테스트로 검증하고 기록했습니다.",
+                    title: "청구·정산 데이터 정합성",
+                    context:
+                        "묶음 발행·재발행·이전달 복사에 동시·중복 요청이 겹치면 금액이 원본을 넘거나 같은 청구서가 중복 발송될 수 있었습니다.",
+                    decision:
+                        "묶음 발행의 잠금 순서를 통일하고 재발행 중복 등록과 확정 청구서 중복 발송을 서버 규칙으로 막았습니다. 외부 식별자와 Revision으로 변경을 관리하고 ETag·If-Match 조건부 요청으로 동시 수정을 감지합니다. 원천 데이터와 월별 정산 데이터를 분리하고 확정·마감 데이터는 갱신을 차단했으며, 일별 소수 금액을 보존한 뒤 월 단위로 합산하고 반올림합니다.",
                 },
                 {
-                    title: "광고비 일별 대량 수신",
-                    description:
-                        "외부 시스템이 보내는 일별 광고비 파일을 원본 보관 후 비동기로 수신하고, MySQL 기반 배치 중복 방지(nonce)와 파일 손상 검증, 재시도 처리를 구현했습니다. 같은 내용의 재수집은 하위 반영을 생략했습니다.",
+                    title: "연차 이력과 동시 변경 방지 (예방 설계)",
+                    decision:
+                        "수기로 관리하던 연차를 시스템으로 옮기며 부여·소멸·조정을 모두 이력으로 남기고, 결재 대기분까지 합산해 초과 신청을 막았습니다. 완료 건의 취소는 확인 시점의 요청 버전을 검증합니다. 실제 장애가 아니라 예방적으로 넣은 보완입니다.",
                 },
             ],
             implementations: [
-                "선불·후불 청구서, 인보이스 발행·재발행, 수동 청구서 발송, 인쇄용 PDF 양식",
-                "여러 세트 통합 메일 발송과 발송 이력(첨부 청구서·파일명) 기록",
-                "영업(복수 연락처 API·검색, 계약 상태 정책), 매체 집계(원본 파일 반영 전 변경 내역 확인), 전자문서 보관",
+                "광고비 파일 접수 API, 내부 워커 비동기 반영, 상태 조회 API와 실패 상세 다운로드",
+                "선불·후불 청구서, 인보이스 발행·재발행, 여러 세트 통합 메일 발송과 발송 이력",
+                "매체집계 필터·페이지 분할을 DB 조회로 전환, 미수 계산 결과 저장 후 DB 페이지 조회 (원본 SQL과 결과 동일성·실행계획 테스트)",
                 "부서 단위 권한, 선불·후불 권한 분리와 조직 범위·현재 담당자 기준 권한, 권한 정책 회귀 테스트",
-                "접근 IP 제어(전달 헤더 위조 차단, 관리자 자기 잠금 방지), 로그 민감정보 마스킹, DB 오류 원문 노출 차단, 리프레시 토큰 저장소 MySQL 전환",
-                "휴가 종류별 차감 설정, 휴가 취소 요청",
+                "접근 IP 제어(전달 헤더 위조 차단, 관리자 자기 잠금 방지), 로그 민감정보 마스킹, DB 오류 원문 노출 차단",
                 "청구서·인보이스 PDF 보관 실패 시 롤백 검증, 신규 DB의 Flyway 자동 실행과 설치 중단 후 재시도 검증",
-                "Vitest·Playwright 테스트, 외부 연동 규격 문서화",
+                "프런트 테스트에서 Mock 서버 의존을 걷어내 화면 테스트와 API 호출 테스트 분리(전체 182개 테스트 파일), 간헐 실패하던 대기 시간 1초→5초 조정",
             ],
-            troubleshooting: [],
-            members: ["이한솔: 풀스택(청구·정산 중심)"],
+            troubleshooting: [
+                {
+                    title: "동기 외부 연동 API의 처리 한계",
+                    badge: "외부 연동 · 처리 구조",
+                    problem:
+                        "본사 배치가 JSON 청크를 동기로 보내고 ERP가 반영까지 끝낸 뒤 응답하는 구조였습니다. 청크 크기를 늘려도 전체 처리량이 일관되게 개선되지 않았고, 청크 1,000 기준 개별 HTTP 요청이 **최대 약 43~60초** 걸렸습니다.",
+                    cause:
+                        "수신과 DB 반영이 하나의 HTTP 요청 안에 묶여 있어, 요청 하나가 반영 완료까지 연결을 붙잡고 처리 상태를 따로 추적할 수 없었습니다.",
+                    steps: [
+                        "파일 접수와 실제 데이터 반영 시점을 분리",
+                        "원본 파일 저장과 작업 등록이 끝나면 HTTP 202 반환",
+                        "내부 워커가 비동기로 반영하고, 상태 조회 API와 실패 상세 다운로드 제공",
+                        "체크포인트 기반으로 부분 실패 지점부터 재처리",
+                        "이미 반영된 계정·일자 데이터는 다시 반영하지 않도록 중복 방지",
+                    ],
+                    diagram: {
+                        before: {
+                            label: "동기 JSON 청크",
+                            steps: [
+                                "배치가 JSON 청크 전송",
+                                "같은 요청 안에서 검증·DB 반영",
+                                "반영이 끝나야 응답 (요청당 최대 약 43~60초)",
+                            ],
+                        },
+                        after: {
+                            label: "비동기 파일 접수",
+                            steps: [
+                                "배치가 JSONL.gz 파일 전송",
+                                "원본 저장·작업 등록 후 HTTP 202",
+                                "내부 워커가 체크포인트 단위로 반영",
+                                "배치는 상태 조회 API로 결과·실패 상세 확인",
+                            ],
+                        },
+                    },
+                    table: {
+                        caption: "부하 테스트 결과",
+                        columns: ["캠페인 규모", "구분", "HTTP 202 접수", "워커 전체 처리"],
+                        rows: [
+                            ["21,000", "신규", "50.061ms", "140.662초"],
+                            ["21,000", "교체", "19.919ms", "147.968초"],
+                            ["90,000", "신규", "117.948ms", "928.660초"],
+                            ["90,000", "교체", "49.084ms", "784.376초"],
+                        ],
+                        note: "HTTP 202 접수는 파일 저장과 작업 등록까지의 응답 시간이고, 워커 전체 처리는 데이터 반영이 끝날 때까지 걸린 시간입니다. 접수가 빨라진 것이 반영 시간이 줄었다는 뜻은 아닙니다.",
+                    },
+                    limits: [
+                        "비동기 전환의 목적은 반영 속도 단축이 아니라 장시간 HTTP 연결 제거, 처리 상태 추적, 부분 실패 복구입니다.",
+                        "배치 쪽은 접수 이후 상태를 조회해야 하므로 연동 절차가 한 단계 늘었습니다.",
+                    ],
+                },
+            ],
             achievements: [
+                {
+                    text: "일별 최대 약 21,000캠페인, 월초 보정 최대 약 90,000캠페인 규모의 수신을 비동기 파일 접수로 처리하도록 전환하고 부하 테스트로 확인",
+                    env: "부하 테스트",
+                },
                 "같은 요청이 겹쳐 들어와도 금액 초과와 중복 발송을 서버 규칙으로 차단",
-                "광고비 2,500묶음 수신 부하와 gzip JSONL 대량 처리를 테스트로 실측하고 기록",
-                "Mock 서버 의존을 걷어내 화면 테스트와 API 호출 테스트를 분리(전체 182개 테스트 파일)하고, 간헐 실패하던 테스트 대기 시간을 1초에서 5초로 조정해 CI 무작위 중단 감소",
+                "권한 정책과 발행 실패 롤백을 테스트로 고정",
             ],
             techGroups: [
                 {
                     title: "Languages & Frameworks",
                     accent: "primary",
-                    items: ["Java", "Spring Boot", "JPA", "QueryDSL", "React", "TypeScript", "TanStack", "Zustand"],
+                    items: ["Java 21", "Spring Boot", "JPA", "QueryDSL", "React", "TypeScript", "TanStack", "Zustand"],
                 },
                 {
                     title: "Infrastructure & Data",
                     accent: "secondary",
-                    items: ["MySQL", "Flyway", "Docker Compose", "GitHub Actions"],
+                    items: ["MySQL", "Flyway", "S3 호환 스토리지", "Docker Compose", "GitHub Actions"],
                 },
                 {
                     title: "Quality",
                     accent: "tertiary",
-                    items: ["Testcontainers", "Vitest", "Playwright", "Zod"],
+                    items: ["Testcontainers", "Load Test", "Vitest", "Playwright", "Zod"],
                 },
             ],
         },
@@ -182,42 +372,90 @@ export const projects = [
         githubUrl: "#",
         detail: {
             summary:
-                "웹 API, 에이전트 게이트웨이, 스케줄러가 DB를 통해 협업하는 백엔드와, 공급 노드에 설치되어 작업을 실행하는 Python 에이전트, 운영 웹 콘솔을 구현했습니다. 에이전트는 서버로 나가는 연결만 사용해 공급자 방화벽에 인바운드 포트를 열 필요가 없습니다.",
+                "GPU를 가진 공급자의 PC·서버에 수요자의 작업을 배정해 컨테이너로 실행하고, 실행 시간에 따라 이용료와 공급자 정산을 계산하는 작업형(배치) GPU 공유 서비스의 MVP입니다.",
+            overview: [
+                {
+                    label: "기술적 제약",
+                    value: "공급 노드가 기업 방화벽 안이나 유동 IP 환경에 있어 서버가 노드로 직접 접속할 수 없고, 외부 노드에서 남의 코드를 실행해야 합니다.",
+                },
+                {
+                    label: "진행 상태",
+                    value: "개발 진행 중인 MVP로, 운영 성과가 아닌 설계 결정과 검증 현황을 정리했습니다.",
+                },
+            ],
+            members: ["이한솔: 서버(웹 API·에이전트 게이트웨이·스케줄러), 웹, Python 노드 에이전트 개발"],
             designPoints: [
                 {
-                    title: "배정 규칙과 자원 보호",
-                    description:
-                        "노드 제공 시간대, GPU 여유, 최소 에이전트 버전을 배정 조건에 반영하고, 장비 구성이 승인 때와 달라지면 배정을 멈추고 운영자 재승인을 받도록 했습니다. 컨테이너 시작 전 노드 실패가 3회 연속이면 자동 점검 상태로 전환하고, 사용자별 동시 실행 작업 수와 작업 최대 실행시간(48시간)에 상한을 두었습니다.",
+                    title: "에이전트 통신: Outbound HTTPS Long Polling",
+                    context:
+                        "노드가 방화벽 안이나 유동 IP에 있어 서버에서 노드로 연결할 수 없습니다.",
+                    alternatives: "WebSocket, SSE를 함께 검토했습니다.",
+                    decision:
+                        "에이전트가 서버로 나가는 HTTPS 요청만 사용하는 Long Polling을 택해, 공급자가 인바운드 포트를 열 필요가 없게 했습니다. 요청이 들어올 때 마지막 접속 시각을 갱신하고, 일정 시간 접속이 없으면 오프라인으로 판정합니다.",
+                    tradeoff:
+                        "노드 수만큼 대기 요청이 서버 연결을 차지하므로, 노드 규모가 커지면 게이트웨이 확장이나 다른 전달 방식을 다시 검토해야 합니다.",
                 },
                 {
-                    title: "컨테이너 격리와 민감정보 보호",
-                    description:
-                        "컨테이너 시작 직후 네트워크 차단·비루트·권한 제거·메모리/프로세스 한도를 검증해 어긋나면 즉시 중단하고, 서버로 보내는 로그의 비밀값을 마스킹했습니다. 패키지는 Trivy 스캔을 거친 것만 승인하고, 폐기 토큰 사용·격리 점검 위반 같은 이상 징후를 감지해 운영자에게 메일로 알립니다.",
+                    title: "프로세스 분리와 공유 스키마",
+                    decision:
+                        "Web API, Agent Gateway, Scheduler를 별도 프로세스로 나누고, 모노레포 안에서 DB 스키마와 상태 정의를 공유합니다. 배포는 Docker Compose로 하고, Python 노드 에이전트는 별도 저장소로 관리합니다.",
+                    tradeoff:
+                        "프로세스별로 배포와 장애 영향을 나눈 구조이며, 같은 DB를 공유하므로 완전한 MSA는 아닙니다.",
                 },
                 {
-                    title: "결정 기록 문서",
-                    description:
-                        "스케줄러 배정 조건, 1차 범위에서 뺄 기능, 목록의 검색·필터·페이지·합계를 서버가 처리한다는 원칙 같은 주요 판단을 결정 기록으로 남겨, 조건이 바뀔 때 근거를 다시 확인할 수 있게 했습니다.",
+                    title: "스케줄러 실행 제어와 DB 제약",
+                    context:
+                        "스케줄러가 여러 개 떠 있거나 재전송이 겹쳐도 같은 작업이 두 번 배정·실행되면 안 됩니다.",
+                    decision:
+                        "PostgreSQL Advisory Lock으로 스케줄러 실행을 제어하고, 부분 유니크 인덱스로 같은 작업의 활성 시도가 중복되지 않게 DB 제약으로 막았습니다. 배정 조건에는 GPU 모델·VRAM, 노드 제공 시간, 작업 최대 실행시간(48시간), 사용자별 동시 실행 상한, 최소 지원 에이전트 버전을 반영했고, 컨테이너 시작 전 노드 실패가 3회 연속이면 자동 점검 상태로 전환합니다.",
+                    tradeoff:
+                        "동시 실행·재전송·응답 유실 시나리오는 서버 자동 시험과 가짜 에이전트로 검증했고, 실물 다중 GPU 환경 검증은 남아 있습니다.",
+                },
+                {
+                    title: "과금 구간과 정산 원장",
+                    decision:
+                        "GPU 모델·VRAM별 요율과 정산 원장을 두고, Docker 컨테이너 시작부터 종료까지의 실행 기록으로 과금 구간을 계산합니다. 에이전트 재시작이나 노드 장애로 실행이 끊기면 정산을 보류하고 운영자가 감액·면제·재실행으로 조정합니다.",
+                    tradeoff:
+                        "장애 책임에 따라 과금을 어떻게 나눌지는 아직 정책을 확정하지 않았습니다.",
+                },
+                {
+                    title: "실행 환경 보안",
+                    decision:
+                        "패키지 이미지는 Digest로 고정하고 승인 전에 Trivy로 검토합니다. 작업 컨테이너는 네트워크를 차단하고 실행 권한을 최소화하며, 서버로 보내는 로그의 비밀값을 가립니다. 에이전트 자동 업데이트에 따르는 보안 위험을 검토했고, 최소 지원 버전 미만 에이전트에는 작업을 배정하지 않습니다.",
+                    tradeoff:
+                        "컨테이너 격리는 위험을 줄이는 장치이지 완전한 보안 보장이 아닙니다.",
                 },
             ],
             implementations: [
-                "GPU 모델·VRAM 기준 요율과 정산 원장, 정산 합계 서버 계산과 이용료 계산 단위 테스트",
+                "노드 등록(enroll)·사전 점검(doctor)·운영자 승인, 장비 구성이 바뀌면 배정 중지와 재승인",
+                "작업 신청·상세(GPU 지표 그래프), 노드·공지·정산 운영 화면, 목록 검색·필터·페이지·합계 서버 처리",
+                "에이전트 재시작 시 실행 중인 컨테이너 감시 복원, 보고 순번으로 중복 저장 방지",
+                "입력 URL 만료 시 새 URL로 이어받기, 입력 크기·디스크 여유 확인, 단일 실행 잠금",
                 "세션 강화, 소속별 권한, 고정 토큰 제거, 운영자 행동 감사 기록",
-                "목록 검색·필터·페이지 분할·합계 집계를 서버 처리로 일괄 전환, 작업 선택을 서버 검색 콤보박스로 변경",
-                "DB 일일 백업·복원 스크립트와 인수인계 문서, 배포 시 백업 크론 등록",
-                "저장소 정리 안전장치(쓰는 작업이 남아 있으면 삭제하지 않음, 정리 비율 상한, DB·저장소 짝 확인)",
-                "작업 신청·상세(GPU 지표 그래프), 노드·공지·정산 운영 화면",
-                "노드 에이전트: 등록, 사전 점검(doctor), deb/RPM 패키징, GPU별 동시 실행, 이미지 자동 정리",
-                "노드 에이전트: 입력 URL 만료 시 새 URL로 이어받기, 입력 크기·디스크 여유 확인, 재부팅·컨테이너 유실로 끊긴 실행 보고, 단일 실행 잠금",
-                "인수 시험 스크립트와 점검 단계별 자동 시험, 노드 에이전트 E2E 테스트, 다중 GPU·네트워크 단절·재부팅 시나리오의 실물 검수 시험",
+                "DB 일일 백업·복원 스크립트와 인수인계 문서, 배정 조건·범위 결정을 결정 기록 문서로 관리",
             ],
-            troubleshooting: [],
-            members: ["이한솔: 서버·웹·노드 에이전트 개발"],
+            troubleshooting: [
+                {
+                    title: "저장소 정리 과정의 파일 오삭제",
+                    badge: "데이터 보호",
+                    problem:
+                        "서로 다른 DB가 같은 오브젝트 스토리지를 쓰는 상황에서, 저장소 정리 작업이 다른 DB가 쓰는 정상 파일을 고아 파일로 잘못 판단해 삭제했습니다.",
+                    cause:
+                        "정리 작업이 자신이 연결된 DB에 없는 파일을 모두 고아로 간주했고, 저장소가 어떤 DB의 것인지 확인하지 않았습니다.",
+                    solution:
+                        "DB와 저장소의 짝(바인딩)을 먼저 확인하고, 고아 파일 비율이 상한을 넘으면 정리를 멈추고 경고하도록 했습니다. 쓰는 작업이 남아 있는 파일은 삭제하지 않습니다.",
+                },
+            ],
             achievements: [
-                "노드 장애와 장시간 실행을 자동으로 감지·제한하고, 사용자별 자원 사용을 상한 안에서 관리",
-                "보안 검토와 이상 징후 감지·알림, 운영자 행동 추적을 서비스 시작 단계부터 반영",
-                "서버·웹·에이전트를 아우르는 엔드투엔드 흐름을 E2E 테스트와 실물 시험으로 검증",
-                "운영 인수인계를 고려한 백업·복원 스크립트와 문서 정리",
+                {
+                    text: "배정·재전송·응답 유실·취소·금액 계산 흐름을 서버 자동 시험과 가짜 에이전트 시험으로 검증",
+                    env: "개발·시험 환경",
+                },
+                {
+                    text: "실물 GPU 노드 1대에서 설치·등록부터 정상 작업 실행까지 확인",
+                    env: "실물 검증",
+                },
+                "주요 설계·범위 결정을 결정 기록 문서로 남겨 조건이 바뀔 때 근거를 다시 확인할 수 있게 함",
             ],
             techGroups: [
                 {
@@ -233,7 +471,7 @@ export const projects = [
                 {
                     title: "Ops & Quality",
                     accent: "tertiary",
-                    items: ["systemd", "deb/RPM", "pytest", "E2E"],
+                    items: ["systemd", "deb/RPM", "Trivy", "pytest", "E2E"],
                 },
             ],
         },
@@ -242,9 +480,8 @@ export const projects = [
         id: "gas-alert-system",
         title: "가스 감지 알림 시스템 (개인)",
         description:
-            "가스 측정값을 REST API로 저장하고 위험 이벤트를 Outbox 패턴으로 분리해 SNS, Lambda, Slack 알림으로 전달한 개인 프로젝트입니다.",
+            "가스 측정값을 REST API로 저장하고 위험 이벤트를 Transactional Outbox로 분리해 SNS, Lambda, Slack 알림으로 전달한 개인 프로젝트입니다.",
         period: "2026년 3월 9일 → 2026년 3월 23일",
-        contribution: "100%",
         tags: ["Node.js", "TypeScript", "Fastify", "TypeORM", "AWS SNS", "Lambda", "Terraform"],
         span: "md:col-span-4",
         architectureImages: [
@@ -256,59 +493,48 @@ export const projects = [
         githubUrl: "https://github.com/Lee-Han-Sol/ToyProject_01",
         detail: {
             summary:
-                "가스 측정값을 REST API로 저장하고, 위험 이벤트를 Outbox 패턴으로 분리해 SNS → Lambda → Slack 알림으로 전파하는 백엔드 시스템입니다. Terraform으로 인프라를 코드화하고, EC2 + Docker + GitHub Actions 기반 자동 배포 흐름까지 구성했습니다.",
-
+                "가스 측정값을 REST API로 저장하고, 위험 이벤트를 Transactional Outbox로 분리해 SNS → Lambda → Slack 알림으로 전파하는 백엔드 시스템입니다. 실무에서 쓰지 않았던 Outbox 패턴과 Terraform을 직접 적용해 보기 위한 개인 프로젝트입니다.",
+            overview: [
+                { label: "진행 형태", value: "개인 프로젝트 (단독)" },
+            ],
+            members: ["이한솔: 설계·구현·인프라 구성 전부"],
             designPoints: [
                 {
-                    title: "동기 저장과 비동기 알림 분리",
-                    description:
-                        "가스 측정값 저장은 REST API 요청 흐름에서 처리하고, 알림 전송은 Outbox 이벤트로 분리해 저장 로직과 알림 로직의 결합도를 낮췄습니다.",
+                    title: "Transactional Outbox로 저장과 알림 분리",
+                    context:
+                        "측정값 저장과 알림 발행을 한 요청에서 처리하면, 알림 채널 장애가 저장 실패로 번지거나 DB 커밋과 이벤트 발행 중 하나만 성공할 수 있습니다.",
+                    decision:
+                        "위험 이벤트가 발생하면 GasAlert와 OutboxEvent(PENDING)를 같은 트랜잭션에 저장하고, Publisher가 SNS로 발행한 뒤 SENT/FAILED로 상태를 바꾸게 했습니다.",
+                    tradeoff:
+                        "알림이 저장 직후가 아니라 Publisher 주기에 따라 전달되고, 재발행 시 중복 수신 가능성을 소비 측에서 고려해야 합니다.",
                 },
                 {
-                    title: "Outbox 기반 이벤트 정합성",
-                    description:
-                        "위험 이벤트 발생 시 GasAlert와 OutboxEvent(PENDING)를 함께 저장하고, Publisher가 이벤트 발행 후 SENT/FAILED 상태로 전이하도록 구성했습니다.",
+                    title: "SNS·Lambda 기반 이벤트 처리",
+                    decision:
+                        "SNS를 이벤트 허브로 두고 Lambda가 구독해 Slack으로 보내는 Fan-out 구조로, 다른 알림 채널을 구독자로 추가할 수 있게 했습니다.",
                 },
                 {
-                    title: "SNS 기반 확장 가능한 알림 구조",
-                    description:
-                        "AWS SNS를 이벤트 허브로 사용하고 Lambda가 이를 구독해 Slack으로 알림을 전송하도록 구성했습니다. 향후 다른 알림 채널을 추가하기 쉬운 구조입니다.",
-                },
-                {
-                    title: "운영 보안을 고려한 IAM Role",
-                    description:
-                        "EC2에 AccessKey를 직접 저장하지 않고, IAM Instance Profile을 통해 SNS publish 권한을 위임하는 방식으로 운영 환경을 구성했습니다.",
+                    title: "IAM Instance Profile과 코드형 인프라",
+                    decision:
+                        "EC2에 Access Key를 두지 않고 IAM Instance Profile로 SNS 발행 권한을 위임했습니다. SNS Topic·Lambda·Subscription·IAM은 Terraform으로 구성하고, main 반영 시 GitHub Actions로 EC2에 자동 배포합니다.",
                 },
             ],
-
             implementations: [
-                "가스 측정기기에서 측정값 수신 → REST API 호출 → DB 저장",
-                "측정값 기준으로 NORMAL / WARNING / DANGER 위험도 판정",
-                "위험 이벤트 발생 시 GasAlert와 OutboxEvent(PENDING)를 트랜잭션 내 함께 저장",
-                "OutboxPublisher가 PENDING 이벤트를 AWS SNS로 발행하고 SENT / FAILED 상태로 전이",
-                "AWS Lambda가 SNS 이벤트를 구독하여 Slack Incoming Webhook으로 알림 전송",
+                "측정값 수신 → REST API → DB 저장, NORMAL / WARNING / DANGER 위험도 판정",
+                "GasAlert와 OutboxEvent(PENDING)를 한 트랜잭션에 저장, OutboxPublisher가 SNS 발행 후 SENT / FAILED 상태 전이",
+                "Lambda가 SNS 이벤트를 구독해 Slack Incoming Webhook으로 알림 전송",
                 "Terraform으로 SNS Topic, Lambda, Subscription, IAM Role, Instance Profile 구성",
-                "EC2 + Docker Compose로 API와 MySQL을 운영 환경에 배포",
-                "GitHub Actions를 통해 main 브랜치 반영 시 EC2 자동 배포 구성",
+                "EC2 + Docker Compose 배포, GitHub Actions로 main 반영 시 자동 배포",
             ],
-
             troubleshooting: [
-                "Fastify 환경에서는 NestJS의 DTO decorator 기반 Swagger 방식을 그대로 쓰기 어려워 Route Schema(JSON Schema) 방식으로 문서 구조를 분리했습니다.",
-                "TypeORM 컬럼 타입이 Object로 추론되어 MySQL 초기화가 실패한 문제를 decorator metadata 설정과 명시적 컬럼 타입 지정으로 해결했습니다.",
-                "Docker 컨테이너 내부 통신에서는 MySQL 접속 호스트와 포트가 로컬 실행 방식과 달라지는 문제를 정리하고 환경변수를 분리했습니다.",
-                "EC2 Role 기반 SNS publish를 위해 운영 환경에서는 AWS Access Key를 제거하고 IAM Role 기반 권한 위임 방식으로 정리했습니다.",
+                "Fastify에서는 NestJS의 DTO decorator 기반 Swagger를 그대로 쓰기 어려워 Route Schema(JSON Schema)로 문서 구조를 분리했습니다.",
+                "TypeORM 컬럼 타입이 Object로 추론되어 MySQL 초기화가 실패한 문제를 명시적 컬럼 타입 지정으로 해결했습니다.",
             ],
-
-            members: ["이한솔"],
-
             achievements: [
-                "저장 동기 로직과 알림 비동기 로직 분리",
-                "Outbox로 정합성과 재시도 기반 마련",
-                "SNS로 fan-out 확장 가능한 이벤트 허브 구성",
-                "EC2 IAM Role 기반으로 AWS 키 없이 SNS publish",
-                "Terraform + GitHub Actions로 재현 가능한 운영 자동화 구성",
+                "DB 커밋과 이벤트 발행의 정합성을 Outbox 상태 전이로 관리하고 실패 이벤트 재시도 기반 마련",
+                "AWS 키 없이 IAM Instance Profile로 SNS 발행",
+                "Terraform + GitHub Actions로 재현 가능한 인프라·배포 구성",
             ],
-
             techGroups: [
                 {
                     title: "Languages & Frameworks",
@@ -329,442 +555,461 @@ export const projects = [
         },
     },
     {
-    id: "ble-locker-system",
-    title: "BLE 무인 락커 시스템 (사내 PoC)",
-    description:
-      "사내 PoC로 시작해 시연까지 진행한 무인 락커 시스템입니다. NestJS 기반 App·Tablet·Web API를 분리하고, BLE 원격·근거리 제어와 BullMQ 예약 푸시 알림을 구성했습니다.",
-    period: "2024년 8월 5일 → 2025년 6월 15일",
-    contribution: "50%",
-    tags: ["NestJS", "TypeScript", "MySQL", "Redis", "BullMQ", "FCM", "Nginx"],
-    span: "md:col-span-4",
-    architectureImages: [
-      {
-        src: bleLockerArchitecture,
-        alt: "BLE 락커 시스템 아키텍처",
-      },
-    ],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "BLE 락커 제어를 위한 백엔드 시스템을 NestJS 기반 모노레포로 구축하고, App / Tablet / Web 클라이언트 성격에 맞춰 API 서버를 분리했습니다. 백엔드는 태블릿을 BLE 통신 중개 주체로 활용하면서, 스마트폰 근거리 직접 제어와 원거리 간접 제어를 함께 지원하도록 설계했습니다.",
-      designPoints: [
-        {
-          title: "원격·근거리 하이브리드 제어",
-          description:
-            "BLE는 근거리 통신이라 헬스장 밖 요청이나 관리 페이지의 오픈 명령이 락커에 직접 닿지 못했습니다. 원격 요청은 태블릿 중개기가 락커를 제어하고, 스마트폰이 가까이 있으면 BLE로 직접 제어하는 흐름으로 구현했습니다.",
+        id: "ble-locker-system",
+        title: "BLE 무인 락커 시스템 (사내 PoC)",
+        description:
+            "사내 PoC로 시작해 시연까지 진행한 무인 락커 시스템입니다. NestJS 기반 App·Tablet·Web API를 분리하고, BLE 원격·근거리 제어와 BullMQ 예약 푸시 알림을 구성했습니다.",
+        period: "2024년 8월 5일 → 2025년 6월 15일",
+        tags: ["NestJS", "TypeScript", "MySQL", "Redis", "BullMQ", "FCM", "Nginx"],
+        span: "md:col-span-4",
+        architectureImages: [
+            {
+                src: bleLockerArchitecture,
+                alt: "BLE 락커 시스템 아키텍처",
+            },
+        ],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "헬스장 이용자가 앱으로 개인·임시 락커를 쓰도록 하는 무인 락커 서비스의 백엔드를 NestJS 모노레포로 구축했습니다. App / Tablet / Web 클라이언트 성격에 맞춰 API 프로세스를 나누고, 태블릿을 BLE 중개기로 쓰는 원격 제어와 스마트폰 근거리 직접 제어를 함께 지원했습니다.",
+            overview: [
+                { label: "진행 상태", value: "사내 PoC, 시연 완료 (운영 지표 없음)" },
+            ],
+            members: [
+                "이한솔: App·Tablet용 Backend API 설계·구현, 공통 모듈화, AWS EC2/S3/Nginx 인프라 구축, Redis(BullMQ) 기반 FCM 예약 푸시",
+                "Backend 개발자 1명: Web용 Backend API",
+                "React 개발자 1명: Web 관리자 페이지",
+                "Flutter 개발자 1명: 사용자 앱",
+                "Android 외주 개발자 1명: Tablet 앱, Tablet-Locker BLE 통신",
+            ],
+            designPoints: [
+                {
+                    title: "원격·근거리 하이브리드 제어",
+                    context:
+                        "BLE는 근거리 통신이라 헬스장 밖 요청이나 관리 페이지의 오픈 명령이 락커에 직접 닿지 못했습니다.",
+                    decision:
+                        "원격 요청은 백엔드가 연결 가능한 태블릿을 찾아 제어 신호를 전달하고 태블릿이 락커를 제어하며, 스마트폰이 가까이 있으면 BLE로 직접 제어하도록 했습니다.",
+                    tradeoff:
+                        "장비의 필수 로그인(인증) 과정 때문에 생기는 체감 지연은 장비 제약이라 한계로 남았습니다.",
+                },
+                {
+                    title: "NestJS 모노레포와 API 프로세스 분리",
+                    decision:
+                        "App·Tablet·Web API를 독립 프로세스로 실행하고, 공통 Entity·DTO·설정 모듈을 공유해 중복을 줄였습니다. Nginx로 도메인·경로 기준 라우팅을 구성했습니다.",
+                },
+                {
+                    title: "예약 푸시와 재시도",
+                    decision:
+                        "이용 시간·만료 알림을 Redis 기반 BullMQ 지연 작업으로 등록해 시각에 맞춰 발송하고, 발송 상태를 저장하며 실패 시 텀을 두고 최대 3회 재시도합니다.",
+                },
+            ],
+            implementations: [
+                "NestJS 모노레포에서 App API / Tablet API / Web API를 독립 프로세스로 분리",
+                "공통 Entity, DTO, 유틸리티, 설정·인프라 모듈 분리와 재사용",
+                "백엔드가 연결 가능한 태블릿을 식별해 제어 신호를 전달하는 원격 제어 흐름",
+                "Redis(BullMQ) 지연 작업 기반 FCM 예약 푸시, 발송 상태 저장, 실패 시 최대 3회 재시도",
+                "AWS EC2·S3, Nginx 기반 인프라 구성",
+            ],
+            achievements: [
+                "원격·근거리 요청을 함께 처리하는 제어 흐름으로 PoC 시연 완료",
+                "하나의 코드베이스에서 역할별 API 프로세스를 분리 운영하는 구조 마련",
+                "예약 푸시 알림의 발송 상태·재시도 체계 구성",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["TypeScript", "NestJS", "Flutter", "Android"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MySQL", "Redis", "AWS EC2", "AWS S3", "Nginx"],
+                },
+                {
+                    title: "Messaging & Notification",
+                    accent: "tertiary",
+                    items: ["BullMQ Delayed Jobs", "FCM Push Notification", "BLE Control Flow"],
+                },
+            ],
         },
-        {
-          title: "예약 푸시 알림과 재시도",
-          description:
-            "이용 시간 알림과 이용 기간 만료 알림을 Redis 기반 BullMQ 지연 작업으로 등록해 시각에 맞춰 발송하고, 발송 성공·실패 상태를 저장했습니다. 발송이 실패하면 텀을 두고 최대 3회까지 다시 시도합니다.",
-        },
-      ],
-      implementations: [
-        "NestJS 기반 모노레포 구조로 App API / Tablet API / Web API를 분리해 독립 프로세스로 실행",
-        "공통 도메인 엔티티, DTO, 유틸리티, 설정/인프라 모듈을 분리해 재사용 가능하도록 구성",
-        "Nginx를 통해 도메인 또는 경로 기준으로 내부 API 서버 포트에 프록시하도록 구성",
-        "백엔드가 제어 요청을 수신한 뒤 연결 가능한 태블릿을 식별하고 태블릿 측으로 제어 신호 전달",
-        "태블릿 BLE 중개 제어와 스마트폰 근거리 직접 BLE 제어를 모두 지원하는 하이브리드 제어 흐름 구현",
-        "Redis(BullMQ) 지연 작업 기반 FCM 예약 푸시(이용 시간·만료 알림, 발송 상태 저장, 실패 시 최대 3회 재시도)",
-      ],
-      members: [
-        "이한솔: App, Tablet용 Backend API 설계 및 구현, 공통 모듈화, AWS EC2/S3/Nginx 인프라 구축, Redis(BullMQ) 기반 FCM 예약 푸시 알림 구현",
-        "Backend 개발자 1명: Web용 Backend API 설계 및 구현",
-        "React 개발자 1명: Web 관리자 페이지 API 연동 및 UI/UX 구현",
-        "Flutter App 개발자 1명: 사용자용 스마트폰 App 개발 및 API 연동",
-        "Android 외주 개발자 1명: Tablet App 개발 및 Tablet-Locker 간 BLE 통신 제어",
-      ],
-      achievements: [
-        "App / Tablet / Web을 하나의 백엔드 코드베이스에서 관리하면서도 API 서버를 역할별로 분리",
-        "공통 모듈 재사용 구조로 도메인 로직, DTO, 유틸, 설정 관리의 중복 감소",
-        "태블릿을 BLE 중개기로 활용해 원격 락커 제어 흐름 구현",
-        "스마트폰 근거리 직접 제어와 태블릿 중개 제어를 함께 지원",
-        "Nginx 기반 라우팅으로 동일 서버에서 복수 API 애플리케이션 운영 구조 마련",
-        "BullMQ 기반 예약 푸시 알림과 발송 상태·재시도 체계 구성",
-        "원격·근거리 요청을 함께 처리하는 제어 흐름으로 시연 완료",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["TypeScript", "NestJS", "Flutter", "Android"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "secondary",
-          items: ["MySQL", "Redis", "AWS Linux", "AWS EC2", "AWS S3", "Nginx"],
-        },
-        {
-          title: "Messaging & Notification",
-          accent: "tertiary",
-          items: ["BullMQ Delayed Jobs", "FCM Push Notification", "BLE Control Flow"],
-        },
-      ],
     },
-  },
-  {
-    id: "msa-refactoring",
-    title: "백엔드 마이크로서비스 전환 & 시스템 리팩토링",
-    description:
-      "Spring Boot, gRPC, Nginx 기반으로 레거시 백엔드 구조를 서비스 분리와 단일 진입점 구조로 개선한 프로젝트입니다.",
-    period: "2024년 9월 25일 → 2025년 6월 15일",
-    contribution: "70%",
-    tags: ["Spring Boot", "Java", "gRPC", "React", "Nginx", "MySQL"],
-    span: "md:col-span-4",
-    architectureImages: [
-      {
-        src: msaReverseProxyArchitecture,
-        alt: "리버스 프록시 기반 단일 포트 노출 아키텍처",
-      },
-      {
-        src: msaGrpcArchitecture,
-        alt: "MSA와 gRPC 하드웨어 제어 백엔드 아키텍처",
-      },
-    ],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "사내 서버 1대를 Nginx 리버스 프록시로 구성해 외부에는 단일 포트만 노출하고, 도메인/경로 기반으로 내부 웹 서버에 라우팅되도록 설계했습니다. 또한 기존 REST 기반 웹 서버와 하드웨어 제어 기능을 분리하고, 제조사 제공 gRPC SDK를 활용해 장치 연동 책임을 별도 서비스로 분리했습니다. DB 프로시저에 있던 프로세스 로직을 Spring Boot 소스로 옮기고, 프런트엔드·백엔드 분리와 GitHub 도입으로 협업 체계를 정리했습니다.",
-      designPoints: [
-        {
-          title: "장치 제어를 독립 서비스로",
-          description:
-            "제조사 관리 프로그램 DB를 polling하던 구조를, 제조사 gRPC SDK로 장치 제어를 직접 구현한 서비스로 전환하고 웹 서버에서 분리했습니다. 게이트웨이 이벤트를 실시간 구독해 자사 DB에 저장하고, 연결이 복구되면 끊긴 동안 장치에 쌓인 로그를 모두 가져와 이벤트 누락을 막았습니다.",
+    {
+        id: "msa-refactoring",
+        title: "백엔드 마이크로서비스 전환 & 시스템 리팩토링",
+        description:
+            "Spring Boot, gRPC, Nginx 기반으로 레거시 백엔드 구조를 서비스 분리와 단일 진입점 구조로 개선한 프로젝트입니다.",
+        period: "2024년 9월 25일 → 2025년 6월 15일",
+        tags: ["Spring Boot", "Java", "gRPC", "React", "Nginx", "MySQL"],
+        span: "md:col-span-4",
+        architectureImages: [
+            {
+                src: msaReverseProxyArchitecture,
+                alt: "리버스 프록시 기반 단일 포트 노출 아키텍처",
+            },
+            {
+                src: msaGrpcArchitecture,
+                alt: "MSA와 gRPC 하드웨어 제어 백엔드 아키텍처",
+            },
+        ],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "출입통제 솔루션의 레거시 백엔드에서 장치 제어를 별도 서비스로 분리하고, DB 프로시저에 있던 업무 로직을 Spring Boot 코드로 옮긴 프로젝트입니다. 프런트엔드·백엔드 분리와 GitHub 도입으로 협업 체계도 정리했습니다.",
+            overview: [
+                {
+                    label: "업무 요구사항",
+                    value: "제조사 관리 프로그램에 의존하지 않는 자체 장치 관리 솔루션을 만들고, 로직을 소스와 변경 이력으로 관리해야 했습니다.",
+                },
+            ],
+            members: [
+                "이한솔: Backend API·DB 설계 및 구현, 서비스 분리, 공통 모듈화, 성능 개선, 모니터링 고도화, 인프라 구축",
+                "React 개발자 2명: API 연동, 기존 솔루션 UI/UX 리뉴얼",
+            ],
+            designPoints: [
+                {
+                    title: "장치 제어를 gRPC 서비스로 분리",
+                    context:
+                        "제조사 관리 프로그램의 DB를 polling해 장치 데이터를 가져오는 구조라, 제조사 프로그램의 문제가 자사 웹 서비스로 그대로 전파됐습니다.",
+                    decision:
+                        "제조사 gRPC SDK로 장치 제어를 직접 구현한 서비스를 웹 서버에서 분리했습니다. 게이트웨이 이벤트를 실시간 구독해 자사 DB에 저장하고, 연결이 복구되면 끊긴 동안 장치에 쌓인 로그를 다시 가져와 누락을 막았습니다.",
+                },
+                {
+                    title: "프로시저 로직을 Spring Boot 코드로",
+                    context: "로직을 보려면 DB를 열어 프로시저를 확인해야 했습니다.",
+                    decision:
+                        "업무 로직을 Java·Spring Boot 소스로 옮겨 소스와 변경 이력으로 확인하고 리뷰할 수 있게 했습니다.",
+                },
+                {
+                    title: "프런트·백엔드 분리와 API 인터페이스 합의",
+                    context:
+                        "한 코드베이스에 묶여 퍼블리셔 작업 전에는 백엔드를 진행할 수 없었습니다.",
+                    decision:
+                        "React 프런트와 백엔드를 분리하고 GitHub 도입, API 스키마 문서화·인터페이스 합의·리뷰 프로세스를 정착시켰습니다.",
+                },
+                {
+                    title: "Docker·Nginx 기반 단일 진입점",
+                    decision:
+                        "사내 서버 1대에서 Nginx 리버스 프록시로 외부에는 단일 포트만 노출하고, 도메인·경로 기준으로 내부 서비스에 라우팅했습니다. 게이트웨이·웹 서버·WAS는 Docker로 구성했습니다.",
+                },
+            ],
+            implementations: [
+                "gRPC 장치 제어 기능: 사용자 등록, 문 제어, 장치 설정, 장치 로그 확인, 출입 그룹·권한 설정",
+                "실시간 이벤트 구독과 연결 복구 시 미수집 로그 재수집",
+                "RESTful API 설계: 인증/인가, 예외/로깅, Validation, 요청 스키마 합의",
+                "공통 유틸, 에러 핸들러, 응답 규약 모듈화, 페이징·정렬 규칙 표준화",
+                "로그 포맷 표준화, 상태체크 엔드포인트, 기본 지표 트래킹",
+            ],
+            achievements: [
+                "장치 제어를 독립 서비스로 분리해 제조사 관리 프로그램 문제가 자사 웹 서비스로 전파되던 구조 해소",
+                "제조사 DB polling을 없애고 장치 데이터를 자사 DB에 직접 저장, 연결 복구 시 로그 누락 방지",
+                "퍼블리셔 작업을 기다리지 않고 백엔드를 먼저 진행할 수 있게 되어 협업 병목 개선",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["Java", "Spring Boot", "gRPC", "React", "Vite"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MySQL", "Windows Server", "Docker", "Nginx"],
+                },
+                {
+                    title: "Architecture & Ops",
+                    accent: "tertiary",
+                    items: ["Service Decoupling", "Reverse Proxy", "Health Check", "Logging"],
+                },
+            ],
         },
-        {
-          title: "프로시저 로직을 백엔드 소스로",
-          description:
-            "로직을 보려면 DB를 열어 프로시저를 확인해야 했던 구조를 Java·Spring Boot 백엔드 소스로 옮겨, 소스와 변경 이력으로 로직을 확인할 수 있게 했습니다.",
-        },
-        {
-          title: "프런트·백엔드 분리와 협업 체계",
-          description:
-            "한 코드베이스에 묶여 퍼블리셔 작업 전에는 백엔드를 진행할 수 없던 구조를 React 프런트와 백엔드로 분리하고, GitHub 도입과 API 스키마 문서화·인터페이스 합의·리뷰 프로세스를 정착시켰습니다.",
-        },
-        {
-          title: "단일 진입점 구성",
-          description:
-            "사내 서버 1대에서 Nginx 리버스 프록시로 외부에는 단일 포트만 노출하고, 도메인·경로 기준으로 내부 서비스에 라우팅했습니다. 게이트웨이·웹 서버·WAS는 Docker로 구성했습니다.",
-        },
-      ],
-      implementations: [
-        "Nginx 리버스 프록시 기반 단일 포트 노출 구조 설계",
-        "도메인 및 경로 기반 내부 웹 서버 라우팅 구조 구성",
-        "RESTful API 설계: 인증/인가, 예외/로깅, Validation, 요청 스키마 합의",
-        "도메인별 서비스 분리와 공통 유틸, 에러 핸들러, 응답 규약 모듈화",
-        "확장성을 고려한 커스터마이징 DB 설계",
-        "DB 인덱싱 협업, 페이징·정렬 규칙 표준화",
-        "gRPC 장치 제어 기능 구현: 사용자 등록, 문 제어, 장치 설정, 장치 로그 확인, 출입 그룹·권한 설정",
-        "로그 포맷 표준화, 상태체크 엔드포인트, 기본 지표 트래킹 구성",
-      ],
-      members: [
-        "이한솔: Backend API 설계 및 구현, DB 설계, 서비스 분리, 공통 모듈화, 성능 개선, 모니터링 고도화, 인프라 구축",
-        "React 개발자 2명: API 연동, 기존 자사 솔루션 UI/UX 리뉴얼, React/Vite 기반 프론트엔드 개발",
-      ],
-      achievements: [
-        "장치 제어를 독립 서비스로 분리해 제조사 관리 프로그램 문제가 자사 웹 서비스로 전파되던 구조 해소",
-        "제조사 DB polling을 없애고 장치 데이터를 자사 DB에 직접 저장, 연결 복구 시 로그 누락 방지",
-        "퍼블리셔 작업을 기다리지 않고 백엔드 작업을 먼저 진행할 수 있게 되어 협업 병목 개선",
-        "프로시저 로직을 백엔드 소스와 변경 이력으로 확인 가능",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["Java", "Spring Boot", "gRPC", "React", "Vite"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "secondary",
-          items: ["MySQL", "Windows Server", "Docker", "Nginx", "Reverse Proxy"],
-        },
-        {
-          title: "Architecture & Ops",
-          accent: "tertiary",
-          items: ["MSA", "Service Decoupling", "Health Check", "Logging", "Monitoring"],
-        },
-      ],
     },
-  },
-  {
-    id: "construction-attendance-sync",
-    title: "건설사 출입통제 & 인사정보 동기화 / 출퇴근 자동화",
-    description:
-      "C# 데몬과 ASP.NET 기반으로 외부 출입인증 장치 데이터를 자사 SQL Server로 동기화하고 출퇴근/노임대장 흐름을 자동화했습니다.",
-    period: "2023년 3월 2일 → 2025년 6월 15일",
-    contribution: "70%",
-    tags: ["C#", "ASP.NET", "Windows Service", "SQL Server", "Windows Server"],
-    span: "md:col-span-4",
-    architectureImages: [
-      {
-        src: constructionAttendanceArchitecture,
-        alt: "건설사 출입통제 및 인사정보 동기화 아키텍처",
-      },
-    ],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "외부 출입인증 장치와 벤더 연동 프로그램에 구성된 데이터를 자사 서비스에서 활용하기 위해 C# 기반 동기화 데몬을 개발하고, 자사 DB인 SQL Server로 데이터 이관 구조를 구축했습니다. 이를 기반으로 ASP.NET 웹 서비스를 설계·개발하고 운영/관리 기능과 유지보수 기능을 제공했습니다.",
-      designPoints: [
-        {
-          title: "마지막 동기화 시각 기반 자동 수집",
-          description:
-            "장치 연결이 끊겼다 복구되면 날짜를 지정해 로그를 수동으로 수집해야 했던 방식을, 제조사 DB의 로그 등록 시각과 자사 DB에 저장한 마지막 동기화 시각을 기준으로 이후 로그만 자동으로 가져오게 바꿨습니다. 끊김 후 복구된 로그는 장치 자체 시간(UTC)을 기준으로 처리했습니다.",
+    {
+        id: "construction-attendance-sync",
+        title: "건설사 출입통제 & 인사정보 동기화 / 출퇴근 자동화",
+        description:
+            "C# 데몬과 ASP.NET 기반으로 외부 출입인증 장치 데이터를 자사 SQL Server로 동기화하고 출퇴근/노임대장 흐름을 자동화했습니다.",
+        period: "2023년 3월 2일 → 2025년 6월 15일",
+        tags: ["C#", "ASP.NET", "Windows Service", "SQL Server", "Windows Server"],
+        span: "md:col-span-4",
+        architectureImages: [
+            {
+                src: constructionAttendanceArchitecture,
+                alt: "건설사 출입통제 및 인사정보 동기화 아키텍처",
+            },
+        ],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "외부 출입인증 장치와 벤더 연동 프로그램의 데이터를 자사 SQL Server로 동기화하는 C# 데몬과, 이를 바탕으로 출퇴근·노임대장을 관리하는 ASP.NET 웹 서비스를 개발·유지보수했습니다.",
+            overview: [
+                { label: "진행 형태", value: "기존 솔루션의 고객사별 커스터마이징과 유지보수" },
+            ],
+            members: ["개발 팀원 전원: 고객사별 웹 커스터마이징 서비스 제공 및 유지보수"],
+            designPoints: [
+                {
+                    title: "마지막 동기화 시각 기반 자동 수집",
+                    context:
+                        "장치 연결이 끊겼다 복구되면 날짜를 지정해 로그를 수동으로 수집해야 했습니다.",
+                    decision:
+                        "제조사 DB의 로그 등록 시각과 자사 DB에 저장한 마지막 동기화 시각을 기준으로 이후 로그만 자동으로 가져오게 했습니다. 끊김 후 복구된 로그는 실제 인증 시각과 DB 등록 시각이 다를 수 있어 장치 자체 시간(UTC)을 기준으로 처리했습니다.",
+                },
+                {
+                    title: "정합성 검증과 재처리",
+                    decision:
+                        "동기화 결과의 정합성을 검증하고 실패 건은 재시도·재처리하며, 동기화 현황·오류 대시보드와 수동 재처리 화면으로 바로 확인하고 복구할 수 있게 했습니다.",
+                },
+            ],
+            implementations: [
+                "출입인증 장치 로그를 자사 SQL Server로 옮기는 동기화 데몬, 마지막 동기화 시각 기반 자동 수집",
+                "출퇴근 데이터 보정: 지연, 중복, 예외 케이스",
+                "노임대장 산출 야간 배치",
+                "동기화 현황, 오류 대시보드, 수동 재처리 웹 관리 화면",
+            ],
+            achievements: [
+                "연결 끊김으로 쌓인 로그를 날짜를 지정해 수집하던 작업을 없애고, 복구 시 끊긴 구간 로그를 자동 동기화",
+                "출퇴근 보정과 노임대장 야간 배치로 수작업 처리 흐름 자동화",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["C#", ".NET Framework 4.5~4.7.2", "ASP.NET Web"],
+                },
+                {
+                    title: "Batch & Automation",
+                    accent: "secondary",
+                    items: ["Windows Service", "Task Scheduler", "Daemon Program"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "tertiary",
+                    items: ["SQL Server", "Windows Server", "External Access Control DB"],
+                },
+            ],
         },
-        {
-          title: "출퇴근·노임대장 자동화와 재처리",
-          description:
-            "원본 로그를 바탕으로 지연·중복·예외 케이스를 보정한 출퇴근 데이터를 만들고 노임대장을 야간 배치로 산출했습니다. 동기화 현황·오류 대시보드와 수동 재처리 화면으로 문제를 바로 확인하고 복구할 수 있게 했습니다.",
-        },
-      ],
-      implementations: [
-        "출입인증 장치 로그를 자사 SQL Server로 옮기는 동기화 데몬 개발, 마지막 동기화 시각 기반 자동 수집",
-        "정합성 검증, 리트라이, 재처리 흐름 구성",
-        "출퇴근 자동화 로직 설계: 지연, 중복 처리, 예외 케이스 보정",
-        "노임대장 산출 야간 배치 구현",
-        "동기화 현황, 오류 대시보드, 수동 재처리 기능을 제공하는 웹 관리 화면 구현",
-      ],
-      members: [
-        "개발 팀원 전원: 고객사별 웹 커스터마이징 서비스 제공 및 유지보수 진행",
-      ],
-      achievements: [
-        "연결 끊김으로 쌓인 로그를 날짜를 지정해 수집하던 작업을 없애고, 복구 시 끊긴 구간 로그를 자동 동기화",
-        "출퇴근 자동화와 노임대장 야간 배치로 수작업 처리 흐름 자동화",
-        "고객사 요구사항에 맞춘 웹서비스 커스터마이징 제공",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["C#", ".NET Framework 4.5~4.7.2", "ASP.NET Web"],
-        },
-        {
-          title: "Batch & Automation",
-          accent: "secondary",
-          items: ["Windows Service", "Task Scheduler", "Daemon Program"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "tertiary",
-          items: ["SQL Server", "Windows Server", "External Access Control DB"],
-        },
-      ],
     },
-  },
-  {
-    id: "frontend-infra-attendance",
-    title: "해외 지점 근태 관리 – 관리자 웹·대시보드 및 인프라",
-    description:
-      "React/Vite 기반 본사 관리자 페이지와 국가·개소별 근태 통계 대시보드를 구현하고 EC2/Nginx 배포 구조를 구성했습니다.",
-    period: "2025년 3월 31일 → 2025년 5월 2일",
-    contribution: "50%",
-    tags: ["React", "Vite", "Spring Boot", "Flutter", "MySQL", "Nginx"],
-    span: "md:col-span-4",
-    architectureImages: [],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "태블릿에 표시된 QR 또는 근무자가 QR을 촬영하는 방식으로 출퇴근을 기록하는 근태 관리 프로젝트입니다. 약 5개국에 걸친 운영 지점의 근태 현황을 본사에서 통합 관리할 수 있도록 관리자 웹 페이지와 통계 대시보드를 구현했습니다.",
-      designPoints: [
-        {
-          title: "시차를 날짜 기준 집계로",
-          description:
-            "한국 본사에서 볼 때 지점마다 시차로 일별 기준이 달라지는 문제를, 시간이 아닌 날짜 기준으로 집계해 해소했습니다. 이미 근무 시간인 지점은 당일 출근 데이터로, 출근 전인 지점은 출근 전 상태로 집계했습니다.",
+    {
+        id: "frontend-infra-attendance",
+        title: "해외 지점 근태 관리 – 관리자 웹·대시보드 및 인프라",
+        description:
+            "React/Vite 기반 본사 관리자 페이지와 국가·개소별 근태 통계 대시보드를 구현하고 EC2/Nginx 배포 구조를 구성했습니다.",
+        period: "2025년 3월 31일 → 2025년 5월 2일",
+        tags: ["React", "Vite", "Spring Boot", "Flutter", "MySQL", "Nginx"],
+        span: "md:col-span-4",
+        architectureImages: [],
+        githubUrl: "#",
+        detail: {
+            summary:
+                "태블릿에 표시된 QR 또는 근무자가 QR을 촬영하는 방식으로 출퇴근을 기록하는 근태 관리 프로젝트입니다. 약 5개국에 걸친 운영 지점의 근태 현황을 본사에서 통합 관리할 수 있도록 관리자 웹과 통계 대시보드, 배포 인프라를 맡았습니다.",
+            members: [
+                "이한솔: React/Vite 관리자 페이지, 국가·개소 관리, 근무자 기록 조회, 대시보드·통계 화면, AWS EC2·Nginx 인프라",
+                "Backend 개발자 1명: API·DB 설계, 출퇴근 기록·개소 관리·통계 조회 서버 기능",
+                "Flutter 개발자 1명: 근무자 앱과 개소 단위 통계",
+            ],
+            designPoints: [
+                {
+                    title: "지점별 현지 근무일 기준 집계",
+                    context:
+                        "한국 본사에서 볼 때 지점마다 시차로 일별 기준이 달라졌습니다.",
+                    decision:
+                        "시간이 아닌 지점의 현지 근무일 기준으로 집계해, 이미 근무 시간인 지점은 당일 출근 데이터로, 출근 전인 지점은 출근 전 상태로 보여 주었습니다.",
+                },
+                {
+                    title: "휴가·출장을 반영한 출근 현황",
+                    decision:
+                        "미리 등록된 휴가·출장 데이터를 반영해 지점별 근무자·출근 예정·휴가·출장·미출근 인원을 도넛 차트와 통계표로 함께 보여 주었습니다.",
+                },
+            ],
+            implementations: [
+                "본사 관리자 웹: 국가·개소 등록/관리, 근무자 출퇴근 기록 조회",
+                "국가별 / 개소별 통계 대시보드, 도넛 차트 출퇴근 현황",
+                "AWS EC2 Ubuntu 서버 구성, Nginx로 하나의 도메인을 프런트엔드와 백엔드로 분기",
+            ],
+            achievements: [
+                "여러 국가와 개소의 출퇴근 데이터를 본사에서 통합 조회하는 관리자 페이지 구축",
+                "본사에서 어느 시각에 보더라도 지점별 통계의 날짜 기준이 일관되도록 집계",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["React", "Vite", "Flutter", "Java", "Spring Boot"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MySQL", "AWS EC2 Ubuntu", "Nginx", "DNS Routing"],
+                },
+                {
+                    title: "UI & Dashboard",
+                    accent: "tertiary",
+                    items: ["Admin Page", "Attendance Dashboard", "Donut Chart"],
+                },
+            ],
         },
-        {
-          title: "휴가·출장을 반영한 출근 현황",
-          description:
-            "미리 등록된 휴가·출장 데이터를 반영해 지점별 근무자·출근 예정·휴가·출장·미출근 인원을 도넛 차트와 통계표로 함께 보여 주었습니다.",
-        },
-      ],
-      implementations: [
-        "본사 관리자용 웹 페이지 구현",
-        "국가 및 개소 등록/관리 기능 제공",
-        "근무자 출퇴근 기록 조회 화면 구현",
-        "국가별 / 개소별 통계 대시보드 화면 구현",
-        "도넛 차트 그래프를 활용한 출퇴근 현황 시각화",
-        "AWS EC2 Ubuntu 서버 환경 구성",
-        "Nginx로 하나의 DNS 요청을 프론트엔드와 백엔드 서비스로 분기",
-      ],
-      members: [
-        "Backend 개발자 1명: API 설계, DB 설계, 출퇴근 기록/개소 관리/통계 조회 서버 기능 제공",
-        "Flutter 개발자 1명: 회원가입, 근무자 개인 출퇴근 관리, 관리자용 개소 단위 통계 확인 기능 구현",
-        "이한솔: React/Vite 관리자 페이지 구현, 본사용 국가/개소 등록 관리, 근무자 기록 조회, 대시보드 및 통계 화면 구현",
-        "이한솔: AWS EC2 Ubuntu 환경 구성, Nginx 기반 프론트엔드/백엔드 분리 운영, DNS 기반 접근 구조 구성",
-      ],
-      achievements: [
-        "여러 국가와 개소에 분산된 출퇴근 데이터를 본사에서 통합 조회할 수 있는 관리자 페이지 구축",
-        "국가별, 개소별 출퇴근 통계를 시각화한 대시보드 제공",
-        "웹과 모바일 역할을 분리해 사용자용/관리자용 기능을 명확하게 구성",
-        "단일 서버 환경에서 Nginx + AWS EC2 Ubuntu 기반으로 프론트엔드와 백엔드 분리 운영 구조 구성",
-        "본사에서 어느 시각에 보더라도 지점별 통계의 날짜 기준이 일관되도록 집계",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["React", "Vite", "Flutter", "Java", "Spring Boot"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "secondary",
-          items: ["MySQL", "AWS EC2 Ubuntu", "Linux", "Nginx", "DNS Routing"],
-        },
-        {
-          title: "UI & Dashboard",
-          accent: "tertiary",
-          items: ["Admin Page", "Attendance Dashboard", "Donut Chart", "Filtering UI"],
-        },
-      ],
     },
-  },
-  {
-    id: "closed-network-visitor-kiosk",
-    title: "폐쇄망 방문증 자동 발급 키오스크",
-    description:
-      "외부 인터넷이 차단된 대형 제조 사업장 3개 지점에서 수기로 하던 방문증 발급을 키오스크 셀프 처리로 자동화한 폐쇄망 프로젝트입니다.",
-    period: "2023년 12월 → 2024년 4월",
-    tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "OCR", "장치 연동"],
-    span: "md:col-span-4",
-    architectureImages: [
+    {
+        id: "closed-network-visitor-kiosk",
+        title: "폐쇄망 방문증 자동 발급 키오스크",
+        description:
+            "외부 인터넷이 차단된 대형 제조 사업장 3개 지점에서 수기로 하던 방문증 발급을 키오스크 셀프 처리로 자동화한 폐쇄망 프로젝트입니다.",
+        period: "2023년 12월 → 2024년 4월",
+        tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "OCR", "장치 연동"],
+        span: "md:col-span-4",
+        architectureImages: [
             {
                 src: kioskArchitecture,
                 alt: "폐쇄망 방문증 자동 발급 키오스크 아키텍처",
             },
         ],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "예약 확인, 안전교육, 신분증 확인, 방문증 지급으로 이어지던 접수처 수기 업무를 키오스크 셀프 처리로 바꾼 프로젝트입니다. 3개 지점 키오스크마다 로컬 웹 서버를 두고 내부망의 동기화 서버와 연결했으며, 지점당 하루 평균 150~180명(전체 약 450~540명)의 방문객 접수를 처리합니다.",
-      designPoints: [
-        {
-          title: "인터넷 없이 외부 명단을 동기화",
-          description:
-            "예약자 명단은 협력사 시스템이 관리하므로 뷰 테이블을 주기적으로 폴링해 별도로 구축한 동기화 서버(MS SQL Server)로 옮기고, 각 키오스크는 내부망으로 동기화 서버에 접근해 예약 정보를 조회하고 방문 이력과 얼굴 인증 정보를 수정·등록하게 했습니다.",
+        githubUrl: "#",
+        detail: {
+            summary:
+                "예약 확인, 안전교육, 신분증 확인, 방문증 지급으로 이어지던 접수처 수기 업무를 키오스크 셀프 처리로 바꾼 프로젝트입니다. 3개 지점 키오스크마다 로컬 웹 서버를 두고 내부망의 동기화 서버와 연결했습니다.",
+            overview: [
+                { label: "운영 규모", value: "3개 지점, 지점당 일 약 150~180명 방문객 접수" },
+                { label: "진행 상태", value: "납품 완료" },
+            ],
+            members: ["이한솔: 풀스택 개발 (풀스택 2명·퍼블리셔 1명으로 시작, 팀원 이탈 후 남은 범위를 단독으로 완료해 납품)"],
+            designPoints: [
+                {
+                    title: "인터넷 없이 외부 명단 동기화",
+                    context: "예약자 명단은 협력사 시스템이 관리하고, 사업장은 외부 인터넷이 차단돼 있습니다.",
+                    decision:
+                        "협력사 뷰 테이블을 주기적으로 폴링해 별도 동기화 서버(MS SQL Server)로 옮기고, 각 키오스크는 내부망으로 동기화 서버에 접근해 예약 조회와 방문 이력·얼굴 인증 정보 등록을 하게 했습니다.",
+                },
+                {
+                    title: "제조사가 다른 장치를 하나의 흐름으로",
+                    context:
+                        "신분증 스캐너·보관함·얼굴 인증 장치·디스펜서의 제조사와 SDK가 모두 달랐고, 웹만으로는 제어할 수 없었습니다.",
+                    decision:
+                        "신분증 스캐너·보관함·얼굴 인증 장치는 키오스크별 데몬이 맡고 방문증 디스펜서는 웹에서 직접 제어했으며, 웹과 데몬은 로컬 TCP로 명령을 주고받습니다. Tesseract OCR로 읽은 이름·생년월일을 예약 정보와 대조하고(부분 일치·초성 매칭, 180도 회전 재시도), 보관함은 제조사 RS-485 명세에 맞춰 라인(30칸)별 COM 포트로 제어했습니다.",
+                },
+                {
+                    title: "대리 신청 대응",
+                    decision:
+                        "신청자와 실제 방문자가 다를 수 있어 첫 방문 시 얼굴 인증 정보를 등록하고 재방문 시 매칭했습니다. 2년간 재방문이 없으면 개인정보보호법에 따라 파기합니다.",
+                },
+            ],
+            implementations: [
+                "예약 확인 → 안전 시험(1년 이수 기간 관리) → 동의 → 얼굴 인증 → 신분증 확인·보관 → 방문증 지급, 반납 시 신분증 회수까지 키오스크 화면 흐름",
+                "신분증 스캐너(OCR)·신분증 보관함(RS-485)·방문증 디스펜서·얼굴 인증 장치 연동 데몬",
+                "동기화 서버 구성과 키오스크-동기화 서버 내부망 통신",
+                "키오스크별 로컬 웹 서버와 안내 데스크용 대시보드·관리자 페이지",
+            ],
+            troubleshooting: [
+                {
+                    title: "32비트·64비트 SDK 호환성",
+                    badge: "장치 연동",
+                    problem:
+                        "방문증 디스펜서는 32비트, 얼굴 인증 장치 SDK는 64비트로 동작해 한 프로그램에서 함께 호환·빌드하기 어려웠습니다.",
+                    solution:
+                        "디스펜서는 웹에서 직접 제어하고 얼굴 인증 장치는 별도 데몬으로 분리해 64비트로 빌드했으며, SDK 요구에 맞춰 Visual Studio 빌드 설정을 조정했습니다.",
+                },
+                {
+                    title: "한 라인에 이어진 보관함 슬롯 제어",
+                    badge: "장치 연동",
+                    problem:
+                        "신분증 보관함은 슬롯 30개를 시리얼 통신 한 라인으로 이어 붙인 구조라, 라인의 모든 슬롯에 신호를 한 번에 보낼 수 없었습니다.",
+                    solution:
+                        "제조사 RS-485 프로토콜 명세에 맞춰 슬롯 주소를 지정하고, 라인마다 COM 포트를 잡아 같은 라인의 명령은 인터벌을 두고 나눠 보냈습니다.",
+                },
+            ],
+            achievements: [
+                {
+                    text: "3개 지점에서 지점당 일 약 150~180명의 방문객 접수를 키오스크로 처리",
+                    env: "운영",
+                },
+                "팀원 이탈 후 남은 범위를 단독으로 마무리해 납품",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["C#", "ASP.NET (.NET Framework 4.8.x)"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MS SQL Server", "내부망(폐쇄망)", "동기화 서버", "키오스크별 로컬 웹 서버"],
+                },
+                {
+                    title: "Device Integration",
+                    accent: "tertiary",
+                    items: ["Tesseract OCR", "RS-485", "방문증 디스펜서", "얼굴 인증 장치"],
+                },
+            ],
         },
-        {
-          title: "키오스크별 로컬 웹 서버",
-          description:
-            "키오스크 PC마다 ASP.NET 웹 서버를 띄워 화면과 장치 제어를 지점 안에서 처리했고, 안내 데스크(프론트)에서는 같은 내부망으로 각 키오스크 웹 서버에 접속해 대시보드와 관리자 페이지를 사용하도록 구성했습니다.",
-        },
-        {
-          title: "대리 신청 대응",
-          description:
-            "신청자와 실제 방문자가 다를 수 있다는 점을 고려해 첫 방문 시 얼굴 인증 정보를 등록하고 재방문 시 매칭하는 흐름을 설계했습니다. 2년간 재방문이 없으면 개인정보보호법에 따라 정보를 파기합니다.",
-        },
-        {
-          title: "서로 다른 장치를 하나의 흐름으로",
-          description:
-            "웹만으로 제어할 수 없는 신분증 스캐너·보관함·얼굴 인증 장치는 키오스크별 데몬으로 분리했습니다. OCR(Tesseract)로 읽은 이름·생년월일을 예약 정보와 대조하고(부분 일치·초성 매칭, 180도 회전 재시도), 보관함은 제조사 RS-485 명세에 맞춰 라인(30칸)별 COM 포트로 제어했으며, 32비트 디스펜서와 64비트 얼굴 인증 장치의 빌드 호환을 맞췄습니다.",
-        },
-      ],
-      implementations: [
-        "예약 확인 → 안전 시험(1년 이수 기간 관리) → 동의 → 얼굴 인증 → 신분증 확인·보관 → 방문증 지급, 반납 시 신분증 회수까지 키오스크 화면 흐름",
-        "뷰 테이블 폴링 기반 예약자 명단 동기화",
-        "신분증 스캐너(OCR)·신분증 보관함(RS-485)·방문증 디스펜서·얼굴 인증 장치(Q-Face) 연동",
-        "동기화 서버 구성과 키오스크-동기화 서버 내부망 통신",
-        "키오스크별 로컬 웹 서버와 안내 데스크용 대시보드·관리자 페이지",
-      ],
-      troubleshooting: [],
-      members: ["이한솔: 풀스택 개발 (풀스택 2명·퍼블리셔 1명으로 시작, 중도 퇴사로 남은 범위를 단독 완료)"],
-      achievements: [
-        "접수처 수기 업무를 키오스크 셀프 처리로 자동화",
-        "폐쇄망 환경에서 외부 명단 동기화와 장치 연동을 끝까지 완료",
-        "3개 지점에서 지점당 일 150~180명의 방문객 접수를 키오스크로 처리",
-        "개발 도중 팀원 이탈 후 남은 범위를 단독으로 마무리해 납품",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["C#", "ASP.NET (.NET Framework 4.8.x)"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "secondary",
-          items: ["MS SQL Server", "내부망(폐쇄망)", "동기화 서버", "키오스크별 로컬 웹 서버"],
-        },
-        {
-          title: "Device Integration",
-          accent: "tertiary",
-          items: ["키오스크", "신분증 스캐너 OCR(Tesseract)", "신분증 보관함(RS-485)", "방문증 디스펜서", "얼굴 인증 장치(Q-Face)"],
-        },
-      ],
     },
-  },
-  {
-    id: "closed-network-secure-id-card",
-    title: "폐쇄망 보안 사원증 발급 시스템 (철도 운영사)",
-    description:
-      "철도 운영사의 복제 가능한 RFID 사원증을 복제 방지 DESFire 카드로 전환하고, 고객사 내부망에서 카드 프린터를 직접 제어하는 발급 체계를 구축했습니다.",
-    period: "2023년 9월 → 2023년 11월",
-    tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "MIFARE DESFire"],
-    span: "md:col-span-4",
-    architectureImages: [
+    {
+        id: "closed-network-secure-id-card",
+        title: "폐쇄망 보안 사원증 발급 시스템 (철도 운영사)",
+        description:
+            "철도 운영사의 복제 가능한 RFID 사원증을 복제 방지 DESFire 카드로 전환하고, 고객사 내부망에서 카드 프린터를 직접 제어하는 발급 체계를 구축했습니다.",
+        period: "2023년 9월 → 2023년 11월",
+        tags: ["C#", "ASP.NET", "MS SQL Server", "폐쇄망", "MIFARE DESFire"],
+        span: "md:col-span-4",
+        architectureImages: [
             {
                 src: idCardArchitecture,
                 alt: "폐쇄망 보안 사원증 발급 시스템 아키텍처",
             },
         ],
-    githubUrl: "#",
-    detail: {
-      summary:
-        "철도 운영사에서 보안 기능이 없는 일반 RFID 사원증이 복제되어 부정 출퇴근에 쓰이는 문제를 막기 위한 프로젝트입니다. 새 장비를 들이는 대신 기존 출입 단말기의 DESFire 카드 등록 기능을 활용해 복제 방지가 가능한 카드 발급 체계로 전환했습니다. 수기로 하던 인사정보 동기화를 자동화하고, 활용하지 못하던 라미네이팅 카드 프린터를 발급에 연동했습니다.",
-      designPoints: [
-        {
-          title: "요구사항 우선순위에서 출발한 기술 선택",
-          description:
-            "최우선 목표가 복제 카드 차단이었기 때문에 단말기는 그대로 두고 사원증만 DESFire 카드로 바꾸는 방식을 택했습니다.",
+        githubUrl: "#",
+        detail: {
+            summary:
+                "보안 기능이 없는 일반 RFID 사원증이 복제되어 부정 출퇴근에 쓰이는 문제를 막기 위해, 복제 방지가 가능한 DESFire 카드 발급 체계로 전환한 프로젝트입니다.",
+            overview: [],
+            members: ["이한솔: 카드 프린터 제어 데몬, DESFire 카드 발급 체계, 인사정보 동기화 자동화, 내부망 DB 테이블 설계 (동료와 2인 개발)"],
+            designPoints: [
+                {
+                    title: "기존 장비를 활용한 복제 방지",
+                    context: "최우선 목표는 복제 카드 차단이었고, 기존 출입 단말기가 이미 DESFire 카드를 인식할 수 있었습니다.",
+                    alternatives: "출입 장비 교체도 선택지였습니다.",
+                    decision: "단말기는 그대로 두고 사원증만 DESFire 카드로 바꿔 발급 체계를 구성했습니다.",
+                    tradeoff: "장비 교체 비용 없이 카드 복제·오남용 위험을 줄이는 대신, 단말기 자체 기능의 한계는 그대로 남습니다.",
+                },
+                {
+                    title: "장치 기능은 데몬으로 분리",
+                    decision:
+                        "카드 프린터의 라미네이트 코팅처럼 장치 고유 기능은 웹의 발급 요청을 받아 프린터를 직접 제어하는 백그라운드 데몬으로 분리했습니다.",
+                },
+                {
+                    title: "인사정보 동기화 자동화",
+                    decision:
+                        "고객사 인사정보 DB의 등록·삭제를 출입통제 프로그램에 반영하는 동기화를 자동화하고, 내부망 DB에 필요한 테이블을 동료와 함께 정의해 인사정보를 이관했습니다.",
+                },
+            ],
+            implementations: [
+                "고객사 내부망 DB 서버 구축과 필요한 테이블(ERD) 공동 설계, 기존 인사정보 이관",
+                "인사정보 → 출입통제 프로그램 등록·삭제 동기화 자동화",
+                "웹 발급 요청을 받아 카드 프린터(라미네이트 코팅)를 직접 제어하는 데몬",
+                "DESFire 카드 발급 흐름: 사원증 시안 미리보기, 발급 회차 기록, 스마트카드 쓰기, 분실 시 카드 회수, 발급 현황 조회·엑셀",
+                "서버 IP 변경·관리자 PC 제한을 설정 파일로 바꿀 수 있게 하고 인수인계 문서에 기록",
+            ],
+            achievements: [
+                "복제 가능한 사원증을 DESFire 카드 체계로 전환해 카드 오남용 위험 감소",
+                "수기로 하던 인사정보 동기화 자동화",
+                "활용하지 못하던 라미네이팅 프린터를 사원증 발급에 활용",
+            ],
+            techGroups: [
+                {
+                    title: "Languages & Frameworks",
+                    accent: "primary",
+                    items: ["C#", "ASP.NET", "Background Daemon"],
+                },
+                {
+                    title: "Infrastructure & Data",
+                    accent: "secondary",
+                    items: ["MS SQL Server", "고객사 내부망 DB 서버"],
+                },
+                {
+                    title: "Security & Device",
+                    accent: "tertiary",
+                    items: ["MIFARE DESFire", "카드 프린터 연동"],
+                },
+            ],
         },
-        {
-          title: "장치 기능은 데몬으로 분리",
-          description:
-            "카드 프린터의 라미네이트 코팅처럼 장치 고유 기능이 필요한 부분은 웹의 발급 요청을 받아 프린터를 직접 제어하는 백그라운드 데몬으로 분리했습니다.",
-        },
-        {
-          title: "수기 인사정보 동기화 자동화",
-          description:
-            "고객사 인사정보 DB의 등록·삭제를 출입통제 프로그램(BioStar)에 반영하는 동기화를 자동화하고, 내부망 DB에 필요한 테이블을 동료와 함께 정의해 인사정보를 이관했습니다.",
-        },
-        {
-          title: "현장 설정 변경 대비",
-          description:
-            "서버 IP가 바뀌거나 등록·수정을 관리자 PC로 제한해야 할 때를 대비해 설정 파일로 바꿀 수 있게 하고, 인수인계 문서에 변경 방법을 남겼습니다.",
-        },
-      ],
-      implementations: [
-        "고객사 내부망에 DB 서버를 구축하고, 필요한 테이블(ERD)을 동료와 함께 설계해 기존 인사정보 이관",
-        "인사정보 → 출입통제 프로그램(BioStar) 등록·삭제 동기화 자동화",
-        "웹 발급 요청을 받아 카드 프린터(라미네이트 코팅)를 직접 제어하는 백그라운드 데몬 개발",
-        "DESFire 카드 등록과 발급 흐름: 사원증 앞뒷면 시안 미리보기, 발급 회차 기록, 스마트카드 쓰기, 분실 시 카드 회수, 발급 현황 조회·엑셀 내려받기",
-      ],
-      troubleshooting: [],
-      members: [
-        "이한솔: 카드 프린터 제어 데몬, DESFire 카드 발급 체계, 인사정보 동기화 자동화 개발, 내부망 DB 테이블 설계 (동료와 2인 개발)",
-      ],
-      achievements: [
-        "복제 가능한 사원증을 복제 방지 DESFire 카드 체계로 전환해 카드 오남용 위험 감소",
-        "수기로 하던 인사정보 동기화 자동화",
-        "활용하지 못하던 라미네이팅 프린터를 사원증 발급에 활용",
-        "인터넷이 닿지 않는 고객사 내부망에 서버와 발급 장치를 직접 구성",
-      ],
-      techGroups: [
-        {
-          title: "Languages & Frameworks",
-          accent: "primary",
-          items: ["C#", "ASP.NET", "Background Daemon"],
-        },
-        {
-          title: "Infrastructure & Data",
-          accent: "secondary",
-          items: ["MS SQL Server", "고객사 내부망 DB 서버"],
-        },
-        {
-          title: "Security & Device",
-          accent: "tertiary",
-          items: ["MIFARE DESFire", "카드 프린터 연동"],
-        },
-      ],
     },
-  },
 ];

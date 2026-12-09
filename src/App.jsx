@@ -271,8 +271,8 @@ function Hero() {
                     </h1>
 
                     <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-8">
-                        REST API, 인증 시스템, 데이터베이스 설계, AWS 배포 환경을 중심으로
-                        서비스 전체 흐름을 이해하고, 유지보수 가능한 백엔드 구조를 만들어가는 개발자입니다.
+                        문제를 측정하고 원인을 분석한 뒤, 대안을 비교해 조회 구조·외부 연동·데이터 정합성을
+                        설계하는 백엔드 개발자입니다. 업무 화면까지 함께 만드는 풀스택 경험도 갖고 있습니다.
                     </p>
 
                     <div className="flex flex-wrap gap-3 mb-8">
@@ -281,11 +281,11 @@ function Hero() {
                         </span>
 
                         <span className="rounded-full border border-secondary/30 bg-secondary/10 px-4 py-2 font-code-sm text-code-sm text-secondary">
-                            REST API
+                            Data Integrity
                         </span>
 
                         <span className="rounded-full border border-tertiary/30 bg-tertiary/10 px-4 py-2 font-code-sm text-code-sm text-tertiary">
-                            AWS / Docker
+                            Query Performance
                         </span>
                     </div>
 
@@ -536,7 +536,7 @@ function Skills() {
             <div className="max-w-container-max mx-auto px-margin-mobile">
                 <SectionTitle>기술</SectionTitle>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                     {skillGroups.map((group) => {
                         const groupStyle = getSkillGroupStyle(group.title);
 
@@ -572,24 +572,32 @@ function SkillBoardCard({ item, groupStyle }) {
     const Icon = item.icon;
 
     return (
-        <article className="rounded-lg border border-white/10 bg-surface-container p-4 min-h-[138px] transition-all hover:border-primary/30 hover:bg-surface-container-high">
+        <article className="rounded-lg border border-white/10 bg-surface-container p-4 min-h-[118px] transition-all hover:border-primary/30 hover:bg-surface-container-high">
             <div className="flex items-center gap-3 mb-3">
                 <div
                     className={`h-9 w-9 rounded-lg border flex items-center justify-center shrink-0 ${groupStyle.iconBox}`}
                 >
-                    {Icon && <Icon className="text-[22px]" />}
+                    {Icon ? (
+                        <Icon className="text-[22px]" />
+                    ) : (
+                        item.symbol && (
+                            <span className="material-symbols-outlined text-[22px]">{item.symbol}</span>
+                        )
+                    )}
                 </div>
 
-                <h4 className="font-body-md text-[17px] leading-[24px] font-semibold text-on-surface">
+                <h4 className="font-body-md text-[17px] leading-[24px] font-semibold text-on-surface break-keep">
                     {item.name}
                 </h4>
             </div>
 
-            <span
-                className={`inline-flex rounded-lg px-2 py-1 mb-3 font-code-sm text-[11px] leading-[14px] font-semibold border ${groupStyle.smallBadge}`}
-            >
-                {item.category ?? item.group ?? ""}
-            </span>
+            {item.note && (
+                <span
+                    className={`inline-flex rounded-lg px-2 py-1 mb-3 font-code-sm text-[11px] leading-[14px] font-semibold border ${groupStyle.smallBadge}`}
+                >
+                    {item.note}
+                </span>
+            )}
 
             <p className="text-on-surface-variant text-[14px] leading-[23px] break-keep">
                 {item.description}
@@ -609,6 +617,7 @@ function getSkillGroupStyle(title) {
             };
 
         case "Database":
+        case "Database & Performance":
         case "DB":
             return {
                 badge: "bg-error/20 text-error border-error/30",
@@ -625,12 +634,27 @@ function getSkillGroupStyle(title) {
             };
 
         case "Infra & DevOps":
+        case "Infra & 운영":
         case "Infrastructure":
         case "DevOps":
             return {
                 badge: "bg-primary/20 text-primary border-primary/30",
                 smallBadge: "bg-primary/15 text-primary border-primary/20",
                 iconBox: "bg-primary/10 text-primary border-primary/20",
+            };
+
+        case "Architecture & Integrity":
+            return {
+                badge: "bg-tertiary/20 text-tertiary border-tertiary/30",
+                smallBadge: "bg-tertiary/15 text-tertiary border-tertiary/20",
+                iconBox: "bg-tertiary/10 text-tertiary border-tertiary/20",
+            };
+
+        case "Quality & 협업":
+            return {
+                badge: "bg-white/10 text-on-surface border-white/20",
+                smallBadge: "bg-white/5 text-on-surface-variant border-white/10",
+                iconBox: "bg-white/5 text-on-surface-variant border-white/10",
             };
 
         case "Tools":
@@ -796,9 +820,10 @@ function ProjectCard({ project, onOpenModal }) {
 
 function About() {
     const aboutKeywords = [
+        "Query Performance",
+        "Async Integration",
+        "Data Integrity",
         "Billing & Settlement",
-        "Auth & Audit",
-        "Operation Mindset",
     ];
 
     return (
@@ -840,7 +865,8 @@ function About() {
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
                                 현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 맡았습니다. ERP와 OMS는 외주 개발로 제작해 고객사에 납품한 뒤 유지보수하고 있고, GPU 플랫폼은 0→1 MVP로 개발하고 있습니다.
-                                이력 관리, 인증, 동시 변경 방지, 감사 로그처럼 실제 운영에서 문제가 될 수 있는 부분을 기능과 함께 설계했습니다.
+                                느려진 감사 로그 조회는 실행계획으로 병목을 찾아 쓰기 시 요약 구조로 바꿨고, 처리 시간이 길어지던 동기 연동 API는 파일 접수와 비동기 반영으로 나눠 상태 추적과 재처리가 가능하게 했습니다.
+                                청구·정산처럼 틀리면 안 되는 데이터는 잠금 순서, 멱등성, DB 제약조건으로 정합성을 지켰습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
@@ -904,6 +930,10 @@ function ProjectModal({ project, onClose }) {
     const troubleshooting = project.detail?.troubleshooting ?? [];
     const members = project.detail?.members ?? [];
     const achievements = project.detail?.achievements ?? [];
+    const overview = project.detail?.overview ?? [];
+    const hasStructuredPoints = designPoints.some(
+        (point) => point.context || point.decision || point.tradeoff || point.alternatives
+    );
 
     return (
         <div className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 lg:p-6">
@@ -953,9 +983,32 @@ function ProjectModal({ project, onClose }) {
 
                     <ModalSectionTitle>프로젝트 개요</ModalSectionTitle>
                     
-                    <p className="font-body-md text-[15px] sm:text-body-md leading-[25px] sm:leading-[26px] text-on-surface-variant mb-8 break-keep">
-                        {project.detail?.summary}
+                    <p className="font-body-md text-[15px] sm:text-body-md leading-[25px] sm:leading-[26px] text-on-surface-variant mb-5 break-keep">
+                        <RichText text={project.detail?.summary} />
                     </p>
+
+                    {(overview.length > 0 || members.length > 0) && (
+                        <dl className="mb-10 rounded-lg border border-white/5 bg-surface divide-y divide-white/5">
+                            {overview.map((item) => (
+                                <OverviewRow key={item.label} label={item.label}>
+                                    <RichText text={item.value} />
+                                </OverviewRow>
+                            ))}
+
+                            {members.length > 0 && (
+                                <OverviewRow label="팀 구성 · 담당">
+                                    <ul className="space-y-1.5">
+                                        {members.map((member) => (
+                                            <li key={member} className="flex items-start gap-2">
+                                                <span className="text-primary">•</span>
+                                                <span>{member}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </OverviewRow>
+                            )}
+                        </dl>
+                    )}
 
                     <ModalSectionTitle>시스템 아키텍처</ModalSectionTitle>
 
@@ -996,20 +1049,11 @@ function ProjectModal({ project, onClose }) {
                         <>
                             <ModalSectionTitle>핵심 설계 포인트</ModalSectionTitle>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                            <div
+                                className={`grid grid-cols-1 gap-4 mb-10 ${hasStructuredPoints ? "" : "md:grid-cols-2"}`}
+                            >
                                 {designPoints.map((point) => (
-                                    <article
-                                        key={point.title}
-                                        className="bg-surface border border-white/5 rounded-lg p-4"
-                                    >
-                                        <h5 className="font-body-md text-body-md text-primary font-semibold mb-2 break-keep">
-                                            {point.title}
-                                        </h5>
-
-                                        <p className="text-on-surface-variant text-[15px] leading-[24px] break-keep">
-                                            {point.description}
-                                        </p>
-                                    </article>
+                                    <DesignPointCard key={point.title} point={point} />
                                 ))}
                             </div>
                         </>
@@ -1017,56 +1061,59 @@ function ProjectModal({ project, onClose }) {
 
                     <ModalSectionTitle>구현 내용</ModalSectionTitle>
 
-                    <ol className="space-y-3 mb-8 list-decimal pl-5 font-body-md text-[15px] sm:text-body-md leading-[24px] text-on-surface-variant marker:text-primary break-keep">
+                    <ol className="space-y-3 mb-10 list-decimal pl-5 font-body-md text-[15px] sm:text-body-md leading-[24px] text-on-surface-variant marker:text-primary break-keep">
                         {implementations.map((item) => (
-                            <li key={item}>{item}</li>
+                            <li key={item}>
+                                <RichText text={item} />
+                            </li>
                         ))}
                     </ol>
 
                     {troubleshooting.length > 0 && (
                         <>
-                            <ModalSectionTitle>운영 / 트러블슈팅 경험</ModalSectionTitle>
+                            <ModalSectionTitle>트러블슈팅</ModalSectionTitle>
 
-                            <ul className="space-y-3 mb-8">
-                                {troubleshooting.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="font-body-md text-[15px] leading-[24px] text-on-surface-variant flex items-start gap-2 break-keep"
-                                    >
-                                        <span className="text-tertiary">•</span>
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="space-y-5 mb-10">
+                                {troubleshooting.map((item) =>
+                                    typeof item === "string" ? (
+                                        <p
+                                            key={item}
+                                            className="font-body-md text-[15px] leading-[24px] text-on-surface-variant flex items-start gap-2 break-keep"
+                                        >
+                                            <span className="text-tertiary">•</span>
+                                            <span>{item}</span>
+                                        </p>
+                                    ) : (
+                                        <TroubleshootingCard key={item.title} item={item} />
+                                    )
+                                )}
+                            </div>
                         </>
                     )}
-
-                    <ModalSectionTitle>관련 멤버</ModalSectionTitle>
-
-                    <ul className="space-y-2 mb-8">
-                        {members.map((member) => (
-                            <li
-                                key={member}
-                                className="font-body-md text-[15px] sm:text-body-md text-on-surface-variant flex items-start gap-2 break-keep"
-                            >
-                                <span className="text-primary">•</span>
-                                {member}
-                            </li>
-                        ))}
-                    </ul>
 
                     <ModalSectionTitle>성과</ModalSectionTitle>
 
                     <ul className="space-y-3 mb-2">
-                        {achievements.map((item) => (
-                            <li
-                                key={item}
-                                className="font-body-md text-[15px] sm:text-body-md leading-[24px] text-on-surface-variant flex items-start gap-2 break-keep"
-                            >
-                                <span className="text-primary">•</span>
-                                {item}
-                            </li>
-                        ))}
+                        {achievements.map((item) => {
+                            const text = typeof item === "string" ? item : item.text;
+
+                            return (
+                                <li
+                                    key={text}
+                                    className="font-body-md text-[15px] sm:text-body-md leading-[24px] text-on-surface-variant flex items-start gap-2 break-keep"
+                                >
+                                    <span className="text-primary">•</span>
+                                    <span>
+                                        <RichText text={text} />
+                                        {item.env && (
+                                            <span className="ml-2 inline-block rounded border border-white/10 px-1.5 py-0.5 align-middle font-code-sm text-[11px] leading-[14px] text-on-surface-variant/80">
+                                                {item.env}
+                                            </span>
+                                        )}
+                                    </span>
+                                </li>
+                            );
+                        })}
                     </ul>
                 </div>
 
@@ -1100,6 +1147,306 @@ function ProjectModal({ project, onClose }) {
                     )}
                 </aside>
             </div>
+        </div>
+    );
+}
+
+function RichText({ text }) {
+    if (!text) {
+        return null;
+    }
+
+    return String(text)
+        .split(/(\*\*[^*]+\*\*)/g)
+        .map((part, index) =>
+            part.startsWith("**") && part.endsWith("**") ? (
+                <strong key={index} className="font-semibold text-on-surface">
+                    {part.slice(2, -2)}
+                </strong>
+            ) : (
+                <span key={index}>{part}</span>
+            )
+        );
+}
+
+function OverviewRow({ label, children }) {
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 px-4 py-3">
+            <dt className="font-code-sm text-[12px] leading-[22px] text-secondary">{label}</dt>
+            <dd className="text-[14px] sm:text-[15px] leading-[23px] text-on-surface-variant break-keep">
+                {children}
+            </dd>
+        </div>
+    );
+}
+
+const designPointRows = [
+    ["context", "배경 · 제약"],
+    ["alternatives", "검토한 대안"],
+    ["decision", "선택한 방식"],
+    ["tradeoff", "트레이드오프 · 한계"],
+];
+
+function DesignPointCard({ point }) {
+    const rows = designPointRows.filter(([key]) => point[key]);
+
+    return (
+        <article className="bg-surface border border-white/5 rounded-lg p-4 sm:p-5">
+            <h5 className="font-body-md text-[16px] sm:text-body-md text-primary font-semibold mb-3 break-keep">
+                {point.title}
+            </h5>
+
+            {point.description && (
+                <p className="text-on-surface-variant text-[15px] leading-[24px] break-keep">
+                    <RichText text={point.description} />
+                </p>
+            )}
+
+            {rows.length > 0 && (
+                <dl className="space-y-3">
+                    {rows.map(([key, label]) => (
+                        <div key={key}>
+                            <dt className="font-code-sm text-[12px] leading-[18px] text-on-surface-variant/70 mb-1">
+                                {label}
+                            </dt>
+                            <dd
+                                className={`text-[15px] leading-[24px] break-keep ${key === "decision" ? "text-on-surface" : "text-on-surface-variant"}`}
+                            >
+                                <RichText text={point[key]} />
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
+        </article>
+    );
+}
+
+const troubleLabelStyles = {
+    problem: "text-error",
+    cause: "text-tertiary",
+    steps: "text-primary",
+    solution: "text-primary",
+    result: "text-secondary",
+    limits: "text-on-surface-variant",
+};
+
+function TroubleLabel({ kind, children }) {
+    return (
+        <p className={`font-code-sm text-[12px] leading-[18px] font-semibold mb-1.5 ${troubleLabelStyles[kind]}`}>
+            {children}
+        </p>
+    );
+}
+
+function TroubleshootingCard({ item }) {
+    const steps = item.steps ?? [];
+    const results = item.results ?? [];
+    const limits = item.limits ?? [];
+    const textClass = "text-[15px] leading-[24px] text-on-surface-variant break-keep";
+
+    return (
+        <article className="bg-surface border border-white/5 border-l-2 border-l-tertiary/60 rounded-lg p-4 sm:p-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5">
+                <h5 className="font-body-md text-[17px] sm:text-[18px] leading-[26px] text-on-surface font-semibold break-keep">
+                    {item.title}
+                </h5>
+
+                {item.badge && (
+                    <span className="rounded border border-white/10 px-2 py-0.5 font-code-sm text-[11px] leading-[16px] text-on-surface-variant">
+                        {item.badge}
+                    </span>
+                )}
+            </div>
+
+            <div className="space-y-5">
+                {item.problem && (
+                    <section>
+                        <TroubleLabel kind="problem">문제</TroubleLabel>
+                        <p className={textClass}>
+                            <RichText text={item.problem} />
+                        </p>
+                    </section>
+                )}
+
+                {item.cause && (
+                    <section>
+                        <TroubleLabel kind="cause">원인</TroubleLabel>
+                        <p className={textClass}>
+                            <RichText text={item.cause} />
+                        </p>
+                    </section>
+                )}
+
+                {steps.length > 0 && (
+                    <section>
+                        <TroubleLabel kind="steps">개선 과정</TroubleLabel>
+                        <ol className={`list-decimal pl-5 space-y-1.5 marker:text-primary ${textClass}`}>
+                            {steps.map((step) => (
+                                <li key={step}>
+                                    <RichText text={step} />
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+                )}
+
+                {item.solution && (
+                    <section>
+                        <TroubleLabel kind="solution">해결</TroubleLabel>
+                        <p className={textClass}>
+                            <RichText text={item.solution} />
+                        </p>
+                    </section>
+                )}
+
+                {item.diagram && <FlowCompare diagram={item.diagram} />}
+
+                {(results.length > 0 || item.table) && (
+                    <section>
+                        <TroubleLabel kind="result">검증 결과</TroubleLabel>
+
+                        {results.length > 0 && (
+                            <ul className="space-y-2">
+                                {results.map((result) => (
+                                    <li
+                                        key={result.label}
+                                        className="rounded-lg border border-white/5 bg-surface-container/60 px-3 py-2.5"
+                                    >
+                                        <p className="text-[13px] leading-[20px] text-on-surface-variant break-keep">
+                                            {result.label}
+                                        </p>
+                                        <p className="font-code-sm text-[14px] sm:text-[15px] leading-[22px] text-on-surface font-semibold break-keep">
+                                            {result.value}
+                                        </p>
+                                        {result.env && (
+                                            <p className="mt-0.5 text-[12px] leading-[18px] text-on-surface-variant/70 break-keep">
+                                                측정 환경: {result.env}
+                                            </p>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                        {item.table && <MetricTable table={item.table} />}
+                    </section>
+                )}
+
+                {limits.length > 0 && (
+                    <section>
+                        <TroubleLabel kind="limits">트레이드오프 · 남은 한계</TroubleLabel>
+                        <ul className={`space-y-1.5 ${textClass}`}>
+                            {limits.map((limit) => (
+                                <li key={limit} className="flex items-start gap-2">
+                                    <span className="text-on-surface-variant/60">–</span>
+                                    <span>{limit}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+            </div>
+        </article>
+    );
+}
+
+function FlowCompare({ diagram }) {
+    const columns = [
+        { key: "before", tag: "Before", data: diagram.before, tone: "border-white/10", chip: "text-on-surface-variant" },
+        { key: "after", tag: "After", data: diagram.after, tone: "border-primary/30", chip: "text-primary" },
+    ].filter((column) => column.data);
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {columns.map((column) => (
+                <div
+                    key={column.key}
+                    className={`rounded-lg border ${column.tone} bg-surface-container/40 p-3 sm:p-4`}
+                >
+                    <p className="mb-3 font-code-sm text-[12px] leading-[18px]">
+                        <span className={`font-semibold ${column.chip}`}>{column.tag}</span>
+                        <span className="text-on-surface-variant"> · {column.data.label}</span>
+                    </p>
+
+                    <ol className="space-y-1">
+                        {column.data.steps.map((step, index) => (
+                            <li key={step}>
+                                {index > 0 && (
+                                    <span aria-hidden="true" className="block text-center text-[12px] leading-[14px] text-on-surface-variant/50">
+                                        ↓
+                                    </span>
+                                )}
+                                <span className="block rounded border border-white/5 bg-surface px-3 py-1.5 text-[13px] leading-[20px] text-on-surface-variant break-keep">
+                                    {step}
+                                </span>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function MetricTable({ table }) {
+    return (
+        <div className="mt-2">
+            {table.caption && (
+                <p className="mb-2 text-[13px] leading-[20px] text-on-surface-variant">{table.caption}</p>
+            )}
+
+            <ul className="sm:hidden space-y-2">
+                {table.rows.map((row) => (
+                    <li
+                        key={row.join("|")}
+                        className="rounded-lg border border-white/5 bg-surface-container/60 px-3 py-2"
+                    >
+                        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 font-code-sm text-[13px] leading-[20px]">
+                            {row.map((cell, index) => (
+                                <div key={table.columns[index]} className="contents">
+                                    <dt className="text-on-surface-variant/70">{table.columns[index]}</dt>
+                                    <dd className={`tabular-nums ${index >= 2 ? "text-on-surface" : "text-on-surface-variant"}`}>
+                                        {cell}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </li>
+                ))}
+            </ul>
+
+            <div className="hidden sm:block overflow-x-auto rounded-lg border border-white/5">
+                <table className="w-full min-w-[440px] text-left font-code-sm text-[13px] leading-[20px]">
+                    <thead className="bg-surface-container/60 text-on-surface-variant">
+                        <tr>
+                            {table.columns.map((column) => (
+                                <th key={column} scope="col" className="px-3 py-2 font-semibold whitespace-nowrap">
+                                    {column}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                        {table.rows.map((row) => (
+                            <tr key={row.join("|")}>
+                                {row.map((cell, index) => (
+                                    <td
+                                        key={index}
+                                        className={`px-3 py-2 whitespace-nowrap tabular-nums ${index >= 2 ? "text-on-surface" : "text-on-surface-variant"}`}
+                                    >
+                                        {cell}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {table.note && (
+                <p className="mt-2 text-[12px] leading-[19px] text-on-surface-variant/80 break-keep">{table.note}</p>
+            )}
         </div>
     );
 }
