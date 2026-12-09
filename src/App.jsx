@@ -471,6 +471,8 @@ function Experience() {
     );
 }
 
+// 교육 섹션은 현재 화면에서 숨겨 두었습니다(App의 <Education /> 주석 참고). 다시 노출할 때 사용합니다.
+// eslint-disable-next-line no-unused-vars
 function Education() {
     return (
         <section
