@@ -2,9 +2,12 @@ import { FaAws, FaGithub, FaJava, FaLinux } from "react-icons/fa6";
 import {
     SiDocker,
     SiMysql,
+    SiNginx,
     SiNodedotjs,
     SiPostgresql,
     SiReact,
+    SiReactquery,
+    SiTypescript,
 } from "react-icons/si";
 import { DiMsqlServer,DiDotnet  } from "react-icons/di";
 export const skillGroups = [
@@ -63,6 +66,18 @@ export const skillGroups = [
                 description: "SPA 프레임워크 기반의 사용자 중심 인터페이스 및 웹 애플리케이션 구현",
                 icon: SiReact,
             },
+            {
+                name: "TypeScript",
+                category: "FrontEnd",
+                description: "React 업무 화면과 Node.js 서버 코드를 타입 기반으로 작성",
+                icon: SiTypescript,
+            },
+            {
+                name: "TanStack",
+                category: "FrontEnd",
+                description: "TanStack Router·Query·Table 기반 업무용 관리 화면과 운영 대시보드 구현",
+                icon: SiReactquery,
+            },
         ],
     },
     {
@@ -91,6 +106,12 @@ export const skillGroups = [
                 category: "Infra & DevOps",
                 description: "Docker Container 기반 환경 구축",
                 icon: SiDocker,
+            },
+            {
+                name: "Nginx",
+                category: "Infra & DevOps",
+                description: "리버스 프록시로 단일 진입점을 두고 도메인·경로 기준으로 내부 서비스에 라우팅",
+                icon: SiNginx,
             },
         ],
     },
