@@ -12,6 +12,7 @@ const navItems = [
     // { label: "Contact", href: "#contact" },
     
     // 한글
+    { label: "소개", href: "#about" },
     { label: "경력", href: "#experience" },
     // { label: "교육", href: "#education" },
     { label: "기술", href: "#skills" },
@@ -45,11 +46,11 @@ function App() {
 
             <main className="flex-grow">
                 <Hero />
+                <About />
                 <Experience />
                 {/*<Education />*/}
                 <Skills />
                 <Projects onOpenModal={setSelectedProject} />
-                <About />
                 <Contact />
             </main>
 
@@ -160,6 +161,8 @@ function scrollToSection(event, href) {
 }
 
 function Header({ activeSection }) {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     return (
         <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-white/10 w-full">
             <div className="max-w-container-max mx-auto px-margin-mobile grid grid-cols-[1fr_auto_1fr] items-center h-20">
@@ -193,8 +196,52 @@ function Header({ activeSection }) {
                     })}
                 </nav>
 
-                <div className="justify-self-end" />
+                <div className="justify-self-end">
+                    <button
+                        type="button"
+                        className="md:hidden h-10 w-10 rounded border border-white/10 text-on-surface flex items-center justify-center hover:bg-white/5 transition-colors"
+                        aria-label={isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-nav"
+                        onClick={() => setIsMenuOpen((open) => !open)}
+                    >
+                        <span className="material-symbols-outlined">
+                            {isMenuOpen ? "close" : "menu"}
+                        </span>
+                    </button>
+                </div>
             </div>
+
+            {isMenuOpen && (
+                <nav
+                    id="mobile-nav"
+                    className="md:hidden border-t border-white/10 bg-background/95 backdrop-blur-md"
+                >
+                    <div className="max-w-container-max mx-auto px-margin-mobile py-3 flex flex-col gap-1">
+                        {navItems.map((item) => {
+                            const isActive = activeSection === item.href.replace("#", "");
+
+                            return (
+                                <a
+                                    key={item.href}
+                                    className={`px-3 py-3 rounded border text-[15px] leading-[20px] transition-all ${
+                                        isActive
+                                            ? "border-primary/40 bg-primary/10 text-primary"
+                                            : "border-transparent text-on-surface-variant hover:text-primary hover:bg-white/5"
+                                    }`}
+                                    href={item.href}
+                                    onClick={(event) => {
+                                        setIsMenuOpen(false);
+                                        scrollToSection(event, item.href);
+                                    }}
+                                >
+                                    {item.label}
+                                </a>
+                            );
+                        })}
+                    </div>
+                </nav>
+            )}
         </header>
     );
 }
@@ -218,7 +265,7 @@ function Hero() {
                         backend.portfolio = "ready"
                     </p>
 
-                    <h1 className="font-display-lg text-display-lg mb-6 min-h-[112px] break-keep">
+                    <h1 className="font-display-lg text-[32px] leading-[42px] tracking-[-0.02em] font-bold sm:text-display-lg mb-6 min-h-[84px] sm:min-h-[112px] break-keep">
                         {typedTitle}
                         <span className="typing-cursor ml-1 text-primary">|</span>
                     </h1>
@@ -528,9 +575,9 @@ function SkillBoardCard({ item, groupStyle }) {
         <article className="rounded-lg border border-white/10 bg-surface-container p-4 min-h-[138px] transition-all hover:border-primary/30 hover:bg-surface-container-high">
             <div className="flex items-center gap-3 mb-3">
                 <div
-                    className={`h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 ${groupStyle.iconBox}`}
+                    className={`h-9 w-9 rounded-lg border flex items-center justify-center shrink-0 ${groupStyle.iconBox}`}
                 >
-                    {Icon && <Icon className="text-[17px]" />}
+                    {Icon && <Icon className="text-[22px]" />}
                 </div>
 
                 <h4 className="font-body-md text-[17px] leading-[24px] font-semibold text-on-surface">
@@ -602,7 +649,53 @@ function getSkillGroupStyle(title) {
     }
 }
 
+const projectGroups = [
+    {
+        company: "(주)디엘엔엘",
+        ids: ["logistics-oms", "ad-agency-erp", "gpu-sharing-platform"],
+    },
+    {
+        company: "(주) 마이즈",
+        ids: [
+            "frontend-infra-attendance",
+            "msa-refactoring",
+            "ble-locker-system",
+            "closed-network-visitor-kiosk",
+            "closed-network-secure-id-card",
+            "construction-attendance-sync",
+        ],
+    },
+    {
+        title: "개인 프로젝트",
+        ids: ["gas-alert-system"],
+    },
+];
+
+function getProjectGroups() {
+    const groupedIds = new Set(projectGroups.flatMap((group) => group.ids));
+    const groups = projectGroups.map((group) => {
+        const experience = experiences.find((item) => item.company === group.company);
+
+        return {
+            title: group.title ?? group.company,
+            subtitle: experience ? `${experience.role} · ${experience.period}` : "",
+            items: group.ids
+                .map((id) => projects.find((project) => project.id === id))
+                .filter(Boolean),
+        };
+    });
+    const rest = projects.filter((project) => !groupedIds.has(project.id));
+
+    if (rest.length > 0) {
+        groups.push({ title: "기타", subtitle: "", items: rest });
+    }
+
+    return groups.filter((group) => group.items.length > 0);
+}
+
 function Projects({ onOpenModal }) {
+    const groups = getProjectGroups();
+
     return (
         // <section
         //     className="py-24 bg-surface border-b border-white/10 scroll-mt-24"
@@ -615,13 +708,31 @@ function Projects({ onOpenModal }) {
             <div className="max-w-container-max mx-auto px-margin-mobile">
                 <SectionTitle>프로젝트</SectionTitle>
 
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-                    {projects.map((project) => (
-                        <ProjectCard
-                            key={project.id}
-                            project={project}
-                            onOpenModal={onOpenModal}
-                        />
+                <div className="space-y-12">
+                    {groups.map((group) => (
+                        <div key={group.title}>
+                            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 mb-5">
+                                <h3 className="font-headline-lg-mobile text-[20px] leading-[28px] text-on-surface">
+                                    {group.title}
+                                </h3>
+
+                                {group.subtitle && (
+                                    <p className="font-code-sm text-code-sm text-secondary">
+                                        {group.subtitle}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                                {group.items.map((project) => (
+                                    <ProjectCard
+                                        key={project.id}
+                                        project={project}
+                                        onOpenModal={onOpenModal}
+                                    />
+                                ))}
+                            </div>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -648,6 +759,12 @@ function ProjectCard({ project, onOpenModal }) {
                 <h3 className="font-headline-lg-mobile text-primary text-headline-lg-mobile mb-2">
                     {project.title}
                 </h3>
+
+                {project.period && (
+                    <p className="font-code-sm text-code-sm text-secondary mb-3">
+                        {project.period}
+                    </p>
+                )}
 
                 <p className="text-on-surface-variant font-body-md text-body-md mb-4">
                     {project.description}
@@ -748,27 +865,31 @@ function Contact() {
             className="py-24 bg-surface-container-lowest border-b border-white/10 scroll-mt-24"
             id="contact"
         >
-            <div className="bg-surface-container border border-white/10 rounded-lg p-8 max-w-2xl mx-auto text-center">
-                <p className="font-body-md text-body-md text-on-surface-variant mb-8 break-keep">
-                    백엔드 개발, API 설계, 서버 배포와 관련된 기회를 기다리고 있습니다.
-                </p>
+            <div className="max-w-container-max mx-auto px-margin-mobile">
+                <SectionTitle>연락처</SectionTitle>
 
-                <div className="flex flex-col sm:flex-row justify-center gap-3">
-                    <a
-                        className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:opacity-80 transition-opacity"
-                        href="mailto:rlfthsxo@gmail.com"
-                    >
-                        <span aria-hidden="true">✉️</span>
-                        Email
-                    </a>
+                <div className="bg-surface-container border border-white/10 rounded-lg p-8 max-w-2xl mx-auto text-center">
+                    <p className="font-body-md text-body-md text-on-surface-variant mb-8 break-keep">
+                        백엔드 개발, API 설계, 서버 배포와 관련된 기회를 기다리고 있습니다.
+                    </p>
 
-                    <a
-                        className="inline-flex items-center justify-center gap-2 border border-primary/40 text-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/10 transition-colors"
-                        href="tel:010-8752-2499"
-                    >
-                        <span aria-hidden="true">📞</span>
-                        연락처
-                    </a>
+                    <div className="flex flex-col sm:flex-row justify-center gap-3">
+                        <a
+                            className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:opacity-80 transition-opacity"
+                            href="mailto:rlfthsxo@gmail.com"
+                        >
+                            <span aria-hidden="true">✉️</span>
+                            Email
+                        </a>
+
+                        <a
+                            className="inline-flex items-center justify-center gap-2 border border-primary/40 text-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/10 transition-colors"
+                            href="tel:010-8752-2499"
+                        >
+                            <span aria-hidden="true">📞</span>
+                            연락처
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -845,13 +966,25 @@ function ProjectModal({ project, onClose }) {
                                     key={image.alt}
                                     className="bg-surface border border-white/5 rounded-lg p-3 sm:p-4 flex items-center justify-center overflow-x-auto"
                                 >
-                                    <img
-                                        src={image.src}
-                                        alt={image.alt}
-                                        className="relative z-10 w-full max-h-[520px] object-contain rounded-lg"
-                                    />
+                                    <a
+                                        href={image.src}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="block w-full cursor-zoom-in"
+                                        title="새 탭에서 원본 크기로 보기"
+                                    >
+                                        <img
+                                            src={image.src}
+                                            alt={image.alt}
+                                            className="relative z-10 w-full max-h-[520px] object-contain rounded-lg"
+                                        />
+                                    </a>
                                 </div>
                             ))}
+
+                            <p className="font-code-sm text-[12px] leading-[18px] text-on-surface-variant">
+                                이미지를 누르면 새 탭에서 원본 크기로 볼 수 있습니다.
+                            </p>
                         </div>
                     ) : (
                         <div className="bg-surface border border-white/5 rounded-lg p-6 mb-8 text-on-surface-variant font-code-sm text-code-sm break-keep">
