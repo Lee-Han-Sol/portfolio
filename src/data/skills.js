@@ -1,117 +1,161 @@
-import { FaAws, FaGithub, FaJava, FaLinux } from "react-icons/fa6";
+import { FaAws, FaGithub, FaJava } from "react-icons/fa6";
 import {
     SiDocker,
-    SiMysql,
-    SiNginx,
+    SiNestjs,
     SiNodedotjs,
     SiPostgresql,
+    SiMysql,
     SiReact,
-    SiReactquery,
-    SiTypescript,
+    SiRedis,
+    SiTerraform,
 } from "react-icons/si";
-import { DiMsqlServer,DiDotnet  } from "react-icons/di";
+import { DiDotnet, DiMsqlServer } from "react-icons/di";
+
+// symbol: Material Symbols 아이콘 이름 (react-icons 아이콘이 없는 개념 항목용)
+// note: 실무가 아닌 개인 프로젝트 경험 등 구분 표시
 export const skillGroups = [
     {
-        title: "BackEnd",
+        title: "Backend",
         items: [
             {
-                name: "Java",
-                category: "BackEnd",
-                description: "Spring Boot 기반 RESTful API 설계 및 비즈니스 로직 구현",
+                name: "Java · Spring Boot",
+                description:
+                    "OMS·ERP 백엔드. JPA·QueryDSL 조회 구조 개선, Spring Security 인증, Flyway 마이그레이션",
                 icon: FaJava,
             },
             {
-                name: "Node.js",
-                category: "BackEnd",
-                description: "TypeScript 기반 유연한 서버사이드 개발 및 유지보수",
+                name: "Node.js · TypeScript",
+                description:
+                    "NestJS 모노레포 API 분리(BLE 락커), GPU 플랫폼 웹 API·에이전트 게이트웨이·스케줄러, Fastify(개인)",
                 icon: SiNodedotjs,
             },
             {
-                name: "C#",
-                category: "BackEnd",
-                description: "ASP.NET 기반 데모 프로그램 제작 및 모놀리식 서비스 제작",
+                name: "NestJS · Fastify",
+                description: "NestJS로 App·Tablet·Web API 프로세스 분리, Fastify Route Schema 기반 API 문서화(개인)",
+                icon: SiNestjs,
+            },
+            {
+                name: "C# · ASP.NET",
+                description: "폐쇄망 키오스크·사원증 발급 웹 서버, 장치 제어 데몬, 출입 로그 동기화 Windows Service",
                 icon: DiDotnet,
             },
         ],
     },
     {
-        title: "Database",
+        title: "Database & Performance",
         items: [
             {
-                name: "MySQL",
-                category: "Database",
-                description: "관계형 데이터 모델링, 쿼리 작성 및 데이터 처리",
-                icon: SiMysql,
-            },
-            {
                 name: "PostgreSQL",
-                category: "Database",
-                description: "Flyway 기반 스키마 이력 관리, 서버 페이지 조회·인덱스·집계 쿼리 개선",
+                description:
+                    "실행계획(EXPLAIN ANALYZE)으로 JIT 병목 확인, 쓰기 시 요약 테이블·트리거, Advisory Lock·부분 유니크 인덱스",
                 icon: SiPostgresql,
             },
             {
-                name: "SQL Server",
-                category: "Database",
-                description: "데이터베이스 모델링, 쿼리 최적화 및 SQL 튜닝",
+                name: "MySQL",
+                description: "청구·정산 데이터 모델링, DB 페이지 조회 전환과 결과 동일성 검증, Nonce 저장소",
+                icon: SiMysql,
+            },
+            {
+                name: "MS SQL Server",
+                description: "출입 장치 로그 동기화, 폐쇄망 내부 DB 서버 구성과 인사정보 이관",
                 icon: DiMsqlServer,
             },
+            {
+                name: "Redis",
+                description: "BullMQ 지연 작업 큐 기반 예약 푸시와 재시도(BLE 락커)",
+                icon: SiRedis,
+            },
         ],
     },
     {
-        title: "FrontEnd",
+        title: "Architecture & Integrity",
         items: [
             {
-                name: "React.js",
-                category: "FrontEnd",
-                description: "SPA 프레임워크 기반의 사용자 중심 인터페이스 및 웹 애플리케이션 구현",
-                icon: SiReact,
+                name: "비동기 처리 · 외부 연동",
+                description: "동기 JSON 연동을 파일 접수 + 워커 비동기 반영으로 전환, 상태 조회·체크포인트 재처리(ERP)",
+                symbol: "sync_alt",
             },
             {
-                name: "TypeScript",
-                category: "FrontEnd",
-                description: "React 업무 화면과 Node.js 서버 코드를 타입 기반으로 작성",
-                icon: SiTypescript,
+                name: "동시성 · 멱등성",
+                description: "청구서 묶음 발행 잠금 순서, Nonce 재전송 방지와 배치 ID·파일 바이트 기반 중복 접수 판단, DB 제약조건",
+                symbol: "lock",
             },
             {
-                name: "TanStack",
-                category: "FrontEnd",
-                description: "TanStack Router·Query·Table 기반 업무용 관리 화면과 운영 대시보드 구현",
-                icon: SiReactquery,
+                name: "서비스 분리 · gRPC",
+                description: "장치 제어를 gRPC 서비스로 분리하고 연결 복구 시 미수집 로그 재수집(마이즈)",
+                symbol: "hub",
+            },
+            {
+                name: "이벤트 기반 구조",
+                description: "Transactional Outbox, SNS·Lambda Fan-out 알림",
+                note: "개인 프로젝트",
+                symbol: "bolt",
             },
         ],
     },
     {
-        title: "Infra & DevOps",
+        title: "Infra & 운영",
         items: [
             {
                 name: "AWS",
-                category: "Infra & DevOps",
-                description: "EC2, RDS, Lambda, S3 기반 클라우드 환경 구성",
+                description: "EC2·S3 기반 서비스 배포, SNS·Lambda·IAM Instance Profile(개인 프로젝트)",
                 icon: FaAws,
             },
             {
-                name: "Linux",
-                category: "Infra & DevOps",
-                description: "Linux 서버 환경 배포 및 운영",
-                icon: FaLinux,
-            },
-            {
-                name: "GitHub",
-                category: "Infra & DevOps",
-                description: "GitHub Actions를 활용한 CI/CD 자동 배포 파이프라인 운영",
-                icon: FaGithub,
-            },
-            {
-                name: "Docker",
-                category: "Infra & DevOps",
-                description: "Docker Container 기반 환경 구축",
+                name: "Docker · Nginx",
+                description: "Docker Compose 배포, Nginx 리버스 프록시로 단일 진입점과 도메인·경로 라우팅",
                 icon: SiDocker,
             },
             {
-                name: "Nginx",
-                category: "Infra & DevOps",
-                description: "리버스 프록시로 단일 진입점을 두고 도메인·경로 기준으로 내부 서비스에 라우팅",
-                icon: SiNginx,
+                name: "GitHub Actions",
+                description: "CI 테스트 실행과 main 반영 시 EC2 자동 배포",
+                icon: FaGithub,
+            },
+            {
+                name: "Terraform",
+                description: "SNS·Lambda·IAM 리소스를 코드로 구성",
+                note: "개인 프로젝트",
+                icon: SiTerraform,
+            },
+        ],
+    },
+    {
+        title: "Quality & 협업",
+        items: [
+            {
+                name: "부하 · 성능 테스트",
+                description: "대량 수신 부하 테스트, 접수 시간과 실제 반영 시간을 구분해 측정·기록",
+                symbol: "speed",
+            },
+            {
+                name: "자동화 테스트",
+                description: "Testcontainers 통합·회귀 테스트, Vitest·Playwright, 권한 정책 회귀 테스트",
+                symbol: "fact_check",
+            },
+            {
+                name: "설계 결정 기록",
+                description: "배정 조건·범위·목록 처리 원칙 같은 결정과 근거를 문서로 관리",
+                symbol: "description",
+            },
+            {
+                name: "마이그레이션 · 롤백 검증",
+                description: "Flyway 순차 적용 검증, 요약 테이블 이관 시 쓰기 누락 방지와 되돌리기 경로 확보",
+                symbol: "history",
+            },
+        ],
+    },
+    {
+        title: "Frontend",
+        items: [
+            {
+                name: "React · TypeScript",
+                description: "청구·정산, 출고 현장, GPU 운영 콘솔 등 업무용 관리 화면과 대시보드",
+                icon: SiReact,
+            },
+            {
+                name: "TanStack",
+                description: "TanStack Router·Query·Table 기반 서버 페이지 조회 목록",
+                symbol: "table_rows",
             },
         ],
     },
