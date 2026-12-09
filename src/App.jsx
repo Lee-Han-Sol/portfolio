@@ -677,28 +677,6 @@ function ProjectCard({ project, onOpenModal }) {
     );
 }
 
-// 개발 경력 기간 계산 (기구설계 경력 제외, 시작·종료 월 포함, 재직 중이면 이번 달까지)
-function getDevCareerText() {
-    const now = new Date();
-    const toMonthIndex = (text) => {
-        const match = text.match(/(\d{4})\.(\d{2})/);
-        return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
-    };
-
-    const totalMonths = experiences
-        .filter((experience) => !experience.role.includes("기구설계"))
-        .reduce((sum, experience) => {
-            const [startText, endText = ""] = experience.period.split("~");
-            const start = toMonthIndex(startText);
-            const end = toMonthIndex(endText) ?? now.getFullYear() * 12 + now.getMonth();
-            return start === null ? sum : sum + (end - start + 1);
-        }, 0);
-
-    const years = Math.floor(totalMonths / 12);
-    const months = totalMonths % 12;
-    return [years && `${years}년`, months && `${months}개월`].filter(Boolean).join(" ");
-}
-
 function About() {
     const aboutKeywords = [
         "Billing & Settlement",
@@ -740,11 +718,11 @@ function About() {
                         <div className="space-y-5 max-w-[920px]">
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
                                 기구설계 엔지니어로 커리어를 시작했지만, 소프트웨어 개발에 대한 관심으로 개발자로 전향했습니다.
-                                약 {getDevCareerText()} 동안 C#·ASP.NET 기반 업무 시스템부터 NestJS, Spring Boot 기반 백엔드까지 폭넓게 다뤄 왔습니다.
+                                개발 경력 약 2년 10개월(총 경력 3년 8개월) 동안 C#·ASP.NET 기반 업무 시스템부터 NestJS, Spring Boot 기반 백엔드까지 폭넓게 다뤄 왔습니다.
                             </p>
 
                             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed break-keep">
-                                현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 외주 개발로 제작해 고객사에 납품했습니다.
+                                현재 회사에서는 광고 대행 ERP의 청구·정산, 물류 출고·송장 관리 시스템(OMS), GPU 연산 자원 공유 플랫폼처럼 성격이 서로 다른 세 서비스를 맡았습니다. ERP와 OMS는 외주 개발로 제작해 고객사에 납품한 뒤 유지보수하고 있고, GPU 플랫폼은 0→1 MVP로 개발하고 있습니다.
                                 이력 관리, 인증, 동시 변경 방지, 감사 로그처럼 실제 운영에서 문제가 될 수 있는 부분을 기능과 함께 설계했습니다.
                             </p>
 
@@ -1095,10 +1073,10 @@ function SectionIntro({ eyebrow, title, description }) {
 
 function CareerSummary() {
     const summaryItems = [
-        "기구설계 엔지니어에서 개발자로 전향",
-        "C# .NET 기반 업무 자동화 및 백엔드 로직 구현",
-        "NestJS / Spring 기반 구조 전환 경험",
-        "AWS 인프라, CI/CD, 이벤트 기반 구조 경험",
+        "2021.12 ~ 2022.05 국비교육 디지털 SW융합 자바 풀스택 개발자 양성 과정",
+        "2025.07 ~ 2026.06 재충전 및 개인 프로젝트 (가스 감지 알림 시스템, 정보처리기사 필기 합격)",
+        "Java·Spring Boot, Node.js·TypeScript, C# ASP.NET 기반 백엔드",
+        "AWS·Docker·Nginx 인프라 구성, GitHub Actions CI/CD",
     ];
 
     return (
@@ -1112,8 +1090,8 @@ function CareerSummary() {
             </h3>
 
             <p className="text-[15px] leading-[25px] text-on-surface-variant break-keep mb-6">
-                기구설계 엔지니어로 커리어를 시작했지만, 소프트웨어와 웹 개발에 대한 관심으로 개발자로 전향했습니다.<br/><br/>
-                C# .NET 기반 업무 시스템 개발을 거쳐, 현재는 NestJS, Spring, AWS 환경에서 운영까지 고려하는 백엔드 구조를 만들어가고 있습니다.
+                총 경력 3년 8개월 중 개발 경력은 약 2년 10개월입니다.<br/><br/>
+                기구설계 직무(10개월)는 개발 경력에 포함하지 않았습니다.
             </p>
 
             <ul className="space-y-3">
