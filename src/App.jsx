@@ -955,17 +955,11 @@ function ProjectModal({ project, onClose }) {
                                     {project.title}
                                 </h2>
 
-                                {(project.period || project.contribution) && (
+                                {project.period && (
                                     <div className="flex flex-wrap gap-2 sm:gap-3 mt-3 font-code-sm text-code-sm text-on-surface-variant">
                                         {project.period && (
                                             <span className="rounded-lg border border-white/10 bg-surface px-2 py-1">
                                                 {project.period}
-                                            </span>
-                                        )}
-
-                                        {project.contribution && (
-                                            <span className="rounded-lg border border-secondary/20 bg-secondary/10 px-2 py-1 text-secondary">
-                                                기여도 {project.contribution}
                                             </span>
                                         )}
                                     </div>
@@ -1227,6 +1221,12 @@ function DesignPointCard({ point }) {
                         </div>
                     ))}
                 </dl>
+            )}
+
+            {point.diagram && (
+                <div className="mt-4">
+                    <FlowCompare diagram={point.diagram} />
+                </div>
             )}
         </article>
     );
