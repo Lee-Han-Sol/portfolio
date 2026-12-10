@@ -342,7 +342,7 @@ function Hero() {
 
                             <p className="font-body-md text-[15px] leading-[24px] text-on-surface-variant mb-6">
                                 실무 프로젝트에서 시스템 구축, 레거시 개선, 인프라 도입,
-                                프론트엔드 구현까지 서비스 전반의 개발 흐름을 경험했습니다.
+                                프런트엔드 구현까지 서비스 전반의 개발 흐름을 경험했습니다.
                             </p>
 
                             {mainEducation && (
@@ -681,7 +681,7 @@ const projectGroups = [
         ids: ["logistics-oms", "ad-agency-erp", "gpu-sharing-platform"],
     },
     {
-        company: "(주) 마이즈",
+        company: "(주)마이즈",
         ids: [
             "frontend-infra-attendance",
             "msa-refactoring",
