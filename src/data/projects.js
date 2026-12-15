@@ -1,7 +1,6 @@
 import bleLockerArchitecture from "../assets/projects/ble-locker-architecture.png";
 import constructionAttendanceArchitecture from "../assets/projects/construction-attendance-architecture.png";
-import msaReverseProxyArchitecture from "../assets/projects/msa-reverse-proxy-architecture.png";
-import msaGrpcArchitecture from "../assets/projects/msa-grpc-architecture.png";
+import accessArchitecture from "../assets/projects/access-control.svg";
 import gasAlertArchitecture from "../assets/projects/gas-alert-architecture.png";
 import omsArchitecture from "../assets/projects/oms-architecture.svg";
 import erpArchitecture from "../assets/projects/erp-architecture.svg";
@@ -712,43 +711,39 @@ export const projects = [
     },
     {
         id: "msa-refactoring",
-        title: "백엔드 서비스 분리 & 레거시 리팩터링",
+        title: "출입통제 시스템 재구축 & 레거시 리팩터링",
         description:
-            "Spring Boot, gRPC, Nginx 기반으로 레거시 백엔드 구조를 서비스 분리와 단일 진입점 구조로 개선한 프로젝트입니다.",
+            "BioStar 2에 의존하던 출입통제 기능을 Spring Boot와 G-SDK로 직접 구현하고 장치 이벤트를 실시간으로 수집했습니다.",
         period: "2024년 9월 25일 → 2025년 6월 15일",
-        tags: ["Spring Boot", "Java", "gRPC", "React", "Nginx", "MySQL"],
+        tags: ["Spring Boot", "Java", "gRPC", "G-SDK", "React", "Nginx", "MySQL"],
         span: "md:col-span-4",
         architectureImages: [
             {
-                src: msaReverseProxyArchitecture,
-                alt: "리버스 프록시 기반 단일 포트 노출 아키텍처",
-            },
-            {
-                src: msaGrpcArchitecture,
-                alt: "MSA와 gRPC 하드웨어 제어 백엔드 아키텍처",
+                src: accessArchitecture,
+                alt: "Spring Boot 단일 애플리케이션이 G-SDK로 Device Gateway와 통신하고 MySQL에 이벤트를 저장하는 구조",
             },
         ],
         githubUrl: "#",
         detail: {
             summary:
-                "출입통제 솔루션의 레거시 백엔드에서 장치 제어를 별도 서비스로 분리하고, DB 프로시저에 있던 업무 로직을 Spring Boot 코드로 옮긴 프로젝트입니다. 프론트엔드·백엔드 분리와 GitHub 도입으로 협업 체계도 정리했습니다.",
+                "ASP.NET 기반 출입통제 시스템을 React와 Spring Boot로 재구축했습니다. 웹 API와 장치 제어 코드는 하나의 JAR로 배포하고, DB 프로시저에 있던 업무 로직을 Java 코드로 옮겼습니다.",
             overview: [
                 {
                     label: "업무 요구사항",
-                    value: "제조사 관리 프로그램에 의존하지 않는 자체 장치 관리 솔루션을 만들고, 로직을 소스와 변경 이력으로 관리해야 했습니다.",
+                    value: "BioStar 2를 설치하지 않아도 사용자와 장치, 출입 권한을 관리하고 통신이 끊긴 동안의 출입 기록을 복구할 수 있어야 했습니다.",
                 },
             ],
             members: [
-                "이한솔: Backend API·DB 설계 및 구현, 서비스 분리, 공통 모듈화, 성능 개선, 모니터링 고도화, 인프라 구축",
+                "이한솔: 백엔드 API·DB 설계, 장치 연동과 출입 권한 관리 구현, 공통 모듈 및 배포 환경 구성",
                 "React 개발자 2명: API 연동, 기존 솔루션 UI/UX 리뉴얼",
             ],
             designPoints: [
                 {
-                    title: "장치 제어를 gRPC 서비스로 분리",
+                    title: "BioStar 2 없이 장치 제어",
                     context:
-                        "제조사 관리 프로그램의 DB를 polling해 장치 데이터를 가져오는 구조라, 제조사 프로그램의 문제가 자사 웹 서비스로 그대로 전파됐습니다.",
+                        "기존 시스템은 사용자와 장치를 관리할 때 BioStar 2 API를 호출하고 출입 기록은 제조사 DB에서 주기적으로 조회했습니다.",
                     decision:
-                        "제조사 gRPC SDK로 장치 제어를 직접 구현한 서비스를 웹 서버에서 분리했습니다. 게이트웨이 이벤트를 실시간 구독해 자사 DB에 저장하고, 연결이 복구되면 끊긴 동안 장치에 쌓인 로그를 다시 가져와 누락을 막았습니다.",
+                        "Spring Boot에서 G-SDK를 사용해 Device Gateway와 gRPC로 통신했습니다. 장치 이벤트를 실시간으로 구독해 자사 DB에 저장하고, 연결이 복구되면 장치에 쌓인 로그 중 미수집분을 다시 가져왔습니다.",
                 },
                 {
                     title: "프로시저 로직을 Spring Boot 코드로",
@@ -770,22 +765,22 @@ export const projects = [
                 },
             ],
             implementations: [
-                "gRPC 장치 제어 기능: 사용자 등록, 문 제어, 장치 설정, 장치 로그 확인, 출입 그룹·권한 설정",
+                "사용자·지문·얼굴·카드 등록, 출입문 제어, 장치 설정, 출입 그룹·권한 관리",
                 "실시간 이벤트 구독과 연결 복구 시 미수집 로그 재수집",
                 "RESTful API 설계: 인증/인가, 예외/로깅, Validation, 요청 스키마 합의",
-                "공통 유틸, 에러 핸들러, 응답 규약 모듈화, 페이징·정렬 규칙 표준화",
+                "공통 응답·인증·예외 처리 규약 정립 및 페이징·정렬 규칙 표준화",
                 "로그 포맷 표준화, 상태체크 엔드포인트, 기본 지표 트래킹",
             ],
             achievements: [
-                "장치 제어를 독립 서비스로 분리해 제조사 관리 프로그램 문제가 자사 웹 서비스로 전파되던 구조 해소",
-                "제조사 DB polling을 없애고 장치 데이터를 자사 DB에 직접 저장, 연결 복구 시 로그 누락 방지",
+                "BioStar 2 없이 사용자 등록부터 출입 권한 설정, 장치 제어까지 주요 기능 검증 완료",
+                "고객사 오픈 전 운영 정책 정리 단계까지 참여",
                 "퍼블리셔 작업을 기다리지 않고 백엔드를 먼저 진행할 수 있게 되어 협업 병목 개선",
             ],
             techGroups: [
                 {
                     title: "Languages & Frameworks",
                     accent: "primary",
-                    items: ["Java", "Spring Boot", "gRPC", "React", "Vite"],
+                    items: ["Java", "Spring Boot", "gRPC", "G-SDK", "React", "Vite"],
                 },
                 {
                     title: "Infrastructure & Data",
@@ -795,7 +790,7 @@ export const projects = [
                 {
                     title: "Architecture & Ops",
                     accent: "tertiary",
-                    items: ["Service Decoupling", "Reverse Proxy", "Health Check", "Logging"],
+                    items: ["Device Gateway", "Reverse Proxy", "Health Check", "Logging"],
                 },
             ],
         },

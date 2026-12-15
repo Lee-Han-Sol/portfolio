@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title">
+  <title id="title">출입통제 시스템의 요청과 이벤트 흐름</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#407289"/></marker>
+  </defs>
+  <rect width="1000" height="480" fill="#f5f9fc"/>
+  <g font-family="Malgun Gothic, sans-serif" fill="#12324b" text-anchor="middle" font-size="20">
+    <text x="40" y="53" text-anchor="start" font-size="27" font-weight="bold">출입통제 시스템  /  장치 연동 구조</text>
+    <g stroke="#407289" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M210 171H323"/><path d="M635 171H755"/>
+      <path d="M480 253V357"/><path d="M860 226V357"/>
+    </g>
+    <g fill="white" stroke="#aac4d3" stroke-width="2">
+      <rect x="40" y="116" width="170" height="110" rx="14"/>
+      <rect x="755" y="116" width="210" height="110" rx="14"/>
+      <rect x="755" y="357" width="210" height="86" rx="14"/>
+      <rect x="323" y="357" width="312" height="86" rx="14"/>
+    </g>
+    <rect x="323" y="89" width="312" height="164" rx="16" fill="#124766"/>
+    <g fill="white"><text x="479" y="132" font-size="24" font-weight="bold">Spring Boot</text>
+      <text x="479" y="175">웹 API · 장치 제어 모듈</text>
+      <text x="479" y="216" fill="#a6e6db">G-SDK  /  단일 JAR</text></g>
+    <text x="125" y="163">React</text><text x="125" y="194">관리 화면</text>
+    <text x="860" y="179" font-weight="bold">Device Gateway</text>
+    <text x="860" y="407">출입 장치</text>
+    <text x="479" y="407">MySQL · 사용자 및 출입 기록</text>
+    <g fill="#21675f" font-size="17">
+      <text x="266" y="153">REST API</text><text x="695" y="153">gRPC</text>
+      <text x="695" y="201">제어 · 구독</text>
+      <text x="465" y="312" text-anchor="end">이벤트 저장</text>
+      <text x="845" y="300" text-anchor="end">장치 제어 · 로그 수집</text>
+    </g>
+  </g>
+</svg>
