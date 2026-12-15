@@ -81,8 +81,8 @@ export const skillGroups = [
                 symbol: "lock",
             },
             {
-                name: "서비스 분리 · gRPC",
-                description: "장치 제어를 gRPC 서비스로 분리하고 연결 복구 시 미수집 로그 재수집(마이즈)",
+                name: "장치 연동 · gRPC",
+                description: "G-SDK로 장치 이벤트를 실시간 구독하고 연결 복구 시 미수집 로그 재수집(마이즈)",
                 symbol: "hub",
             },
             {
