@@ -130,7 +130,7 @@ export const projects = [
                     results: [
                         {
                             label: "조회 트랜잭션 JIT 비활성화",
-                            value: "평균 4,220ms → 1,214ms (약 71.2% 감소)",
+                            value: "평균 4,220ms → 1,214ms (71.2% 감소)",
                             env: "운영 DB 읽기 전용 EXPLAIN ANALYZE · 한 달 범위 첫 페이지 20건 · JIT on/off 각 2회 평균 · SQL 실행 시간",
                         },
                         {
@@ -140,12 +140,12 @@ export const projects = [
                         },
                         {
                             label: "요약 테이블 적용 후 전체 기간 첫 페이지",
-                            value: "SQL 약 39~40ms",
+                            value: "SQL 39~40ms",
                             env: "로컬 합성 데이터 원본 352,500건 · SQL 실행 시간",
                         },
                         {
                             label: "대량 삭제 시 요약 갱신",
-                            value: "그룹별 갱신 54.21초 → SQL 일괄 갱신 8.94초 (약 83.5% 감소)",
+                            value: "그룹별 갱신 54.21초 → SQL 일괄 갱신 8.94초 (83.5% 감소)",
                             env: "대량 삭제 테스트",
                         },
                     ],
@@ -183,11 +183,11 @@ export const projects = [
             ],
             achievements: [
                 {
-                    text: "감사 로그 조회 SQL을 조회 트랜잭션 한정 JIT 비활성화로 평균 4,220ms에서 1,214ms로 줄임 (약 71.2% 감소)",
+                    text: "감사 로그 조회 SQL을 조회 트랜잭션 한정 JIT 비활성화로 평균 4,220ms에서 1,214ms로 줄임 (71.2% 감소)",
                     env: "운영 DB",
                 },
                 {
-                    text: "전체 기간 조회는 쓰기 시 요약 구조로 전환해 첫 페이지 SQL 약 39~40ms 확인",
+                    text: "전체 기간 조회는 쓰기 시 요약 구조로 전환해 첫 페이지 SQL 39~40ms 확인",
                     env: "로컬 합성 데이터",
                 },
                 "평시 일 약 200건, 명절 성수기 일 2,000~4,000건의 송장을 처리하는 현장 운영 시스템 납품, 유지보수 중",
@@ -237,7 +237,7 @@ export const projects = [
                 },
                 {
                     label: "연동 규모",
-                    value: "매일 실행하는 배치가 최근 7일 기준 약 14,000~21,000개 캠페인 데이터를 연동하고, 월초 전월 보정 시 약 60,000~90,000개 캠페인 규모",
+                    value: "매일 실행하는 배치가 최근 7일 기준 14,000~21,000개 캠페인 데이터를 연동하고, 월초 전월 보정 시 60,000~90,000개 캠페인 규모",
                 },
                 { label: "진행 상태", value: "납품 완료, 유지보수 중" },
             ],
@@ -322,7 +322,7 @@ export const projects = [
                             steps: [
                                 "배치가 JSON 청크 전송",
                                 "같은 요청 안에서 검증·DB 반영",
-                                "반영이 끝나야 응답 (청크 크기 1,000에서 요청 최대 약 43~60초)",
+                                "반영이 끝나야 응답 (청크 크기 1,000에서 요청당 최대 신규 60.18초 / 교체 43.44초)",
                             ],
                         },
                         after: {
@@ -390,7 +390,7 @@ export const projects = [
                 {
                     title: "Infrastructure & Data",
                     accent: "secondary",
-                    items: ["MySQL", "Flyway", "S3 호환 스토리지", "Docker Compose", "GitHub Actions"],
+                    items: ["MySQL", "Flyway", "S3 호환 저장소", "Docker Compose", "GitHub Actions"],
                 },
                 {
                     title: "Quality",
@@ -541,7 +541,7 @@ export const projects = [
                 {
                     title: "Infrastructure & Data",
                     accent: "secondary",
-                    items: ["PostgreSQL", "Docker", "Docker Compose", "S3 호환 스토리지"],
+                    items: ["PostgreSQL", "Docker", "Docker Compose", "S3 호환 저장소"],
                 },
                 {
                     title: "Ops & Quality",
@@ -862,7 +862,7 @@ export const projects = [
     },
     {
         id: "frontend-infra-attendance",
-        title: "해외 지점 근태 관리 – 관리자 웹·대시보드 및 인프라",
+        title: "해외 지점 근태 관리 시스템 및 대시보드",
         description:
             "React/Vite 기반 본사 관리자 페이지와 국가·개소별 근태 통계 대시보드를 구현하고 EC2/Nginx 배포 구조를 구성했습니다.",
         period: "2025년 3월 31일 → 2025년 5월 2일",
@@ -939,7 +939,7 @@ export const projects = [
             summary:
                 "예약 확인, 안전교육, 신분증 확인, 방문증 지급으로 이어지던 접수처 수기 업무를 키오스크 셀프 처리로 바꾼 프로젝트입니다. 3개 지점 키오스크마다 로컬 웹 서버를 두고 내부망의 동기화 서버와 연결했습니다.",
             overview: [
-                { label: "운영 규모", value: "3개 지점, 지점당 일 약 150~180명 방문객 접수" },
+                { label: "운영 규모", value: "3개 지점, 지점당 일 150~180명 방문객 접수" },
                 { label: "진행 상태", value: "납품 완료" },
             ],
             members: ["이한솔: 풀스택 개발 (풀스택 2명·퍼블리셔 1명으로 시작, 팀원 이탈 후 남은 범위를 단독으로 완료해 납품)"],
@@ -989,7 +989,7 @@ export const projects = [
             ],
             achievements: [
                 {
-                    text: "3개 지점에서 지점당 일 약 150~180명의 방문객 접수를 키오스크로 처리",
+                    text: "3개 지점에서 지점당 일 150~180명의 방문객 접수를 키오스크로 처리",
                     env: "운영",
                 },
                 "팀원 이탈 후 남은 범위를 단독으로 마무리해 납품",
