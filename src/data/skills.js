@@ -133,6 +133,16 @@ export const skillGroups = [
                 symbol: "fact_check",
             },
             {
+                name: "Claude Code · Codex",
+                description: "상위 모델이 작업을 분해해 경량 모델에 위임하고 결과를 검토하도록 구성. 변경 사항은 직접 리뷰하고 단위·통합·회귀 테스트로 검증",
+                symbol: "fact_check",
+            },
+            {
+                name: "개발 규칙 관리 · 자동화",
+                description: "CLAUDE.md와 AGENTS.md에 프로젝트별 개발 규칙을 기록하고 MCP·Skills·Hooks로 반복 작업 자동화",
+                symbol: "description",
+            },
+            {
                 name: "설계 결정 기록",
                 description: "배정 조건·범위·목록 처리 원칙 같은 결정과 근거를 문서로 관리",
                 symbol: "description",

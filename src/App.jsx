@@ -1563,8 +1563,8 @@ function SectionIntro({ eyebrow, title, description }) {
 
 function CareerSummary() {
     const summaryItems = [
-        "2021.12 ~ 2022.05 국비교육 디지털 SW융합 자바 풀스택 개발자 양성 과정",
-        "2025.07 ~ 2026.06 재충전 및 개인 프로젝트 (가스 감지 알림 시스템, 정보처리기사 필기 합격)",
+        "(국비교육) 디지털 SW융합 자바 풀스택 개발자 양성 과정 (IT Will / 2021.12 ~ 2022.05)",
+        "2025.07 ~ 2026.06 개인 프로젝트 개발 및 기술 역량 강화 (가스 감지 알림 시스템, 정보처리기사 필기 합격)",
         "Java·Spring Boot, Node.js·TypeScript, C# ASP.NET 기반 백엔드",
         "AWS·Docker·Nginx 인프라 구성, GitHub Actions CI/CD",
     ];
